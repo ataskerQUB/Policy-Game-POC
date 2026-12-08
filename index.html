@@ -325,7 +325,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     font-weight: bold;
 }
 
-.scoring-table td:last-child {
+.scoring-weights th:last-child,
+.scoring-weights td:last-child {
     text-align: right;
     white-space: nowrap;
 }
@@ -372,1032 +373,826 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">setup.showProbabilities = true;
 
 setup.interventions = {
-  engageWithYoungPeople: {
-    id: "MOT-YW-001",
-    name: "Engage With Young People",
-    description:"Engage with young people through local youth services and community spaces to understand emerging concerns and challenge misinformation. Although this requires a greater time commitment, it may provide valuable insights into developing tensions, strengthen trusted relationships and support young people's wellbeing.",
-    
-    passage: "EngageWithYoungPeople",
-    
-    phase:"Motivation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_008"],
-    
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 3,
-    baseProbability: 60,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.3,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    // Success outcome
-    success: {
-        intelligence: 15,
-        trust: 10,
-        wellbeing: 10,
-        collaboration: 0
-    },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 5,
-        trust: 5,
-        wellbeing: 5,
-        collaboration: 0
-    }
-  },
-  conductTemperatureChecks: {
-      id: "MOT-YW-002",
-      name: "Conduct Temperature Checks",
-      description:"Speak with trusted community contacts to assess emerging tensions and identify potential risks. This is a relatively quick intervention that may provide valuable early intelligence, helping to clarify developing concerns and identify areas requiring closer attention.",
-    
-      passage: "ConductTemperatureChecks",
-    
-      phase:"Motivation",
-      stakeholder:"YouthWorker",
-    
-      researchInsights: ["insight_003"],
-      
-      // Availability Requirements
-      dependency:[],
-      minIntelligence: 0,
-      minTrust: 0,
-      minWellbeing: 0,
-      minCollaboration:0,  
-        
-      // Time and Probability
-      timeCost: 1,
-      baseProbability: 70,
-
-      // Probability Modifiers
-      intelligenceModifier: 0.2,
-      trustModifier: 0.1,
-      wellBeingModifier: 0.0,
-      collaborationModifier: 0,
-
-      // Success outcome  
-      success: {
-          intelligence: 10,
-          trust: 0,
-          wellbeing: 0,
-          collaboration: 0
-      },
-      // Limited outcome
-      limitedOutcome: {
-          intelligence: 5,
-          trust: 0,
-          wellbeing: 0,
-          collaboration: 0
-      }
-  },
-  shareConcernsWithCommunityPolice: {
-      id: "MOT-YW-003",
-      name: "Share Concerns With Community Police",
-      description:"Share concerns about emerging community tensions, graffiti and rumours of possible gatherings with the local Community Police Team. This requires some time to exchange and assess information, but may improve situational awareness, identify developing patterns and strengthen collaboration between youth services and community police.",
-    
-	  passage: "ShareConcernsWithCommunityPolice",    
-    
-      phase:"Motivation",
-      stakeholder:"YouthWorker",
-          
-      researchInsights: ["insight_005"],  
-    
-      // Availability Requirements
-      dependency:[],
-      minIntelligence: 50,
-      minTrust: 0,
-      minWellbeing: 0,
-      minCollaboration:0,  
-      
-      // Time and Probability
-      timeCost: 2,
-      baseProbability: 60,
-
-      // Probability Modifiers  
-      intelligenceModifier: 0.5,
-      trustModifier: 0,
-      wellBeingModifier: 0.0,
-      collaborationModifier: 0.2,
-
-      // Success outcome
-      success: {
-          intelligence: 5,
-          trust: 0,
-          wellbeing: 0,
-          collaboration: 10
-      },
-      // Limited outcome
-      limitedOutcome: {
-          intelligence: 0,
-          trust: 0,
-          wellbeing: 0,
-          collaboration: 5
-      }
-  },
-  checkExtendedProvision: {
-      id: "MOT-YW-004",
-      name: "Check Extended Provision",
-      description:"Work with colleagues and partner organisations to explore opportunities for extending local youth provision. Although arranging additional activities requires time and coordination, it may provide young people with more opportunities for positive engagement, strengthen trusted relationships and support community wellbeing.",
-    
-      passage: "CheckExtendedProvision",
-    
-      phase:"Motivation",
-      stakeholder:"YouthWorker",
-      
-      researchInsights: ["insight_007"],
-    
-      // Availability Requirements
-      dependency:[
-    	{
-        	intervention: "engageWithYoungPeople",
-        	outcome: "completed"
-    	}
-	  ],
-      minIntelligence: 0,
-      minTrust: 0,
-      minWellbeing: 0,
-      minCollaboration:0,    
-      
-      // Time and Probability
-      timeCost: 2,
-      baseProbability: 55,
-      
-      // Probability Modifiers
-      intelligenceModifier: 0,
-      trustModifier: 0.1,
-      wellBeingModifier: 0.0,
-      collaborationModifier: 0.3,
-    
-      // Success outcome
-      success: {
-          intelligence: 0,
-          trust: 10,
-          wellbeing: 10,
-          collaboration: 5
-      },
-      // Limited outcome
-      limitedOutcome: {
-          intelligence: 0,
-          trust: 0,
-          wellbeing: 0,
-          collaboration: 0
-      }
-  },
-  reviewSocialMedia: {
-    id: "MOT-YW-005",
-    name: "Review Social Media",
-    description:"Review social media conversations on platforms commonly used by local young people to identify emerging concerns, rumours and potentially harmful narratives. This is a relatively quick intervention that may provide valuable early intelligence and help build a clearer picture of developing community tensions.",
-    
-    passage: "ReviewSocialMedia",
-    
-    phase:"Motivation",
-    stakeholder:"YouthWorker",  
-    
-    researchInsights: ["insight_011"],
-    
-    // Availability requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,  
-      
-    // Time and Probability
-    timeCost: 1,
-    baseProbability: 70,
-
-    // Probability Modifiers  
-    intelligenceModifier: 0.2,
-    trustModifier: 0,
-    wellBeingModifier: 0.0,
-    collaborationModifier: 0,
-
-    // Success outcome
-    success: {
-        intelligence: 10,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 0
-    },
-    // Limited outcome 
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 0
-    }
-  },
-  continueMonitoring: {
-    id: "MOT-YW-006",
-    name: "Continue Monitoring",
-    description:"Continue monitoring emerging community tensions through existing youth work contacts and community networks. This requires relatively little additional time and may help identify recurring concerns, distinguish reliable information from rumours and maintain awareness of developing risks.",
-    
-    passage: "ContinueMonitoring",
-    
-    phase:"Motivation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_013"],
-    
-    // Availability requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,  
-    
-    // Time and Probability        
-    timeCost: 1,
-    baseProbability: 50,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0,
-    wellBeingModifier: 0.0,
-    collaborationModifier: 0,
-
-    // Success outcome
-    success: {
-        intelligence: 5,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 0
-    },
-	// Limited outcome
-    limitedOutcome: {
-        intelligence: 2,
-        trust: 0,
-        wellbeing: -5,
-        collaboration: 0
-    }
-  },
-  engageWithYoungPeopleAtRisk: {
-    id: "MOB-YW-001",
-    name: "Engage With Young People At Risk",
-    description:"Engage with young people at risk of becoming involved in disorder through youth services, trusted community contacts and street-based outreach. Although this requires a greater time commitment, it may help identify emerging concerns, challenge misinformation, strengthen trusted relationships and support young people's wellbeing.",
-    
-    passage: "EngageWithYoungPeopleAtRisk",
-    
-    phase:"Mobilisation",
-    stakeholder:"YouthWorker",
-    
-
-    researchInsights: ["insight_020"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 3,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.3,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [
-        {
-            intervention: "engageWithYoungPeople",
-            outcome: "completed",
-            probabilityBonus: 10
-        }
+  "engageWithYoungPeople": {
+    "id": "MOT-YW-001",
+    "name": "Engage With Young People",
+    "description": "Engage with young people through local youth services and community spaces to understand emerging concerns and challenge misinformation. Although this requires a greater time commitment, it may provide valuable insights into developing tensions, strengthen trusted relationships and support young people's wellbeing.",
+    "passage": "EngageWithYoungPeople",
+    "phase": "Motivation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_008"
     ],
-    
-    // Success outcome
-    success: {
-        intelligence: 10,
-        trust: 10,
-        wellbeing: 10,
-        collaboration: 0
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 3,
+    "baseProbability": 60,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.3,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "success": {
+      "intelligence": 15,
+      "trust": 10,
+      "wellbeing": 10,
+      "collaboration": 0
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 5,
-        trust: 5,
-        wellbeing: 5,
-        collaboration: 0
+    "limitedOutcome": {
+      "intelligence": 5,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 0
     }
   },
-
-organiseDiversionaryActivities: {
-    id: "MOB-YW-002",
-    name: "Organise Diversionary Activities",
-    description:"Work with local youth services and community organisations to arrange diversionary activities, including trips away from areas of increasing tension. Although this requires additional time and coordination, it may provide safer alternatives to potentially confrontational gatherings, strengthen support networks and promote young people's wellbeing.",
-    
-    passage: "OrganiseDiversionaryActivities",
-    
-    phase:"Mobilisation",
-    stakeholder:"YouthWorker",
-    
-	researchInsights: ["insight_022"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:40,
-    
-    // Time and Probability
-    timeCost: 3,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0,
-    trustModifier: 0.1,
-    wellBeingModifier: 0.2,
-    collaborationModifier: 0.3,
-
-    conditionalModifiers: [
-        {
-            intervention: "checkExtendedProvision",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "checkExtendedProvision",
-            outcome: "success",
-            probabilityBonus: 5
-        }
+  "conductTemperatureChecks": {
+    "id": "MOT-YW-002",
+    "name": "Conduct Temperature Checks",
+    "description": "Speak with trusted community contacts to assess emerging tensions and identify potential risks. This is a relatively quick intervention that may provide valuable early intelligence, helping to clarify developing concerns and identify areas requiring closer attention.",
+    "passage": "ConductTemperatureChecks",
+    "phase": "Motivation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_003"
     ],
-    
-    // Success outcome
-    success: {
-        intelligence: 0,
-        trust: 5,
-        wellbeing: 10,
-        collaboration: 5
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 70,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0,
+    "success": {
+      "intelligence": 10,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 0,
-        wellbeing: 5,
-        collaboration: 2
+    "limitedOutcome": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
     }
   },
-  coordinateWithStakeholders: {
-    id: "MOB-YW-003",
-    name: "Coordinate With Stakeholders",
-    description:"Coordinate with youth services, community organisations, neighbourhood policing teams and other stakeholders to address emerging tensions. Although bringing different organisations together requires time and coordination, it may improve information sharing, strengthen collaboration and help establish a more consistent approach to preventative action.",
-    
-    passage: "CoordinateWithStakeholders",
-    
-    phase:"Mobilisation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_016"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:50,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.1,
-    wellBeingModifier: 0.0,
-    collaborationModifier: 0.3,
-
-    conditionalModifiers: [
-        {
-            intervention: "shareConcernsWithCommunityPolice",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "shareConcernsWithCommunityPolice",
-            outcome: "success",
-            probabilityBonus: 5
-        }
+  "shareConcernsWithCommunityPolice": {
+    "id": "MOT-YW-003",
+    "name": "Share Concerns With Community Police",
+    "description": "Share concerns about emerging community tensions, graffiti and rumours of possible gatherings with the local Community Police Team. This requires some time to exchange and assess information, but may improve situational awareness, identify developing patterns and strengthen collaboration between youth services and community police.",
+    "passage": "ShareConcernsWithCommunityPolice",
+    "phase": "Motivation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_005"
     ],
-    
-    // Success outcome
-    success: {
-        intelligence: 5,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 15
+    "dependency": [],
+    "minIntelligence": 50,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 60,
+    "intelligenceModifier": 0.5,
+    "trustModifier": 0,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.2,
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 10
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 2,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 5
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 5
     }
   },
-  
-  challengeHarmfulNarratives: {
-    id: "MOB-YW-004",
-    name: "Challenge Harmful Narratives",
-    description:"Work with young people, youth organisations and trusted community contacts to challenge harmful rumours and inflammatory messages circulating locally and online. Although this requires time and careful engagement, it may help address misinformation, strengthen trusted relationships and support community wellbeing by encouraging more informed and constructive conversations.",
-    
-    passage: "ChallengeHarmfulNarratives",
-    
-    phase:"Mobilisation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_012"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 40,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 45,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.3,
-    trustModifier: 0.2,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [
-        {
-            intervention: "reviewSocialMedia",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "reviewSocialMedia",
-            outcome: "success",
-            probabilityBonus: 5
-        }
+  "checkExtendedProvision": {
+    "id": "MOT-YW-004",
+    "name": "Check Extended Provision",
+    "description": "Work with colleagues and partner organisations to explore opportunities for extending local youth provision. Although arranging additional activities requires time and coordination, it may provide young people with more opportunities for positive engagement, strengthen trusted relationships and support community wellbeing.",
+    "passage": "CheckExtendedProvision",
+    "phase": "Motivation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_007"
     ],
-    
-    // Success outcome
-    success: {
-        intelligence: 0,
-        trust: 5,
-        wellbeing: 10,
-        collaboration: 0
-    },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 2,
-        trust: -5,
-        wellbeing: 0,
-        collaboration: 0
-    }
-  },
-  conductTargetedOutreach: {
-    id: "MOB-YW-005",
-    name: "Conduct Targeted Outreach",
-    description:"Conduct targeted outreach in safe community spaces to engage young people who may not regularly access local youth services. Although reaching these individuals requires additional time and effort, it may help identify emerging concerns, build trusted relationships and connect vulnerable young people with appropriate support before tensions escalate.",
-    
-    passage: "ConductTargetedOutreach",
-    
-    phase:"Mobilisation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_025"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 60,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.2,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [
-        {
-            intervention: "conductTemperatureChecks",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "conductTemperatureChecks",
-            outcome: "success",
-            probabilityBonus: 5
-        }
-    ],
-    
-    // Success outcome
-    success: {
-        intelligence: 10,
-        trust: 5,
-        wellbeing: 5,
-        collaboration: 0
-    },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 2,
-        trust: 2,
-        wellbeing: 0,
-        collaboration: 0
-    }
-  },
-  coordinateSafeguardingSupport: {
-    id: "MOB-YW-006",
-    name: "Coordinate Safeguarding Support",
-    description:"Coordinate with safeguarding professionals, youth services and community partners to identify and support young people at risk of pressure, coercion or exploitation. Although this requires a greater commitment of time and coordination, it may help identify vulnerable individuals, strengthen multi-agency responses and establish appropriate support arrangements to protect young people's wellbeing.",
-    
-    passage: "CoordinateSafeguardingSupport",
-    
-    phase:"Mobilisation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_019"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 3,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0,
-    wellBeingModifier: 0.0,
-    collaborationModifier: 0.5,
-
-    conditionalModifiers: [
-        {
-            intervention: "engageWithYoungPeopleAtRisk",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "engageWithYoungPeopleAtRisk",
-            outcome: "success",
-            probabilityBonus: 5
-        }
-    ],
-    
-    // Success outcome
-    success: {
-        intelligence: 5,
-        trust: 0,
-        wellbeing: 10,
-        collaboration: 10
-    },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 2,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 5
-    }
-  },
-  assessSafetyOfStreetBasedYouthWork: {
-    id: "ESC-YW-001",
-    name: "Assess Safety of Street-Based Youth Work",
-    description:"Assess the safety of continuing street-based youth work as community tensions escalate, consulting youth workers and community contacts to identify potential risks. This is a relatively quick intervention that may improve awareness of emerging threats, inform safer outreach decisions and strengthen coordination around appropriate safety measures.",
-    
-    passage: "AssessSafetyOfStreetBasedYouthWork",
-    
-    phase:"Escalation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_010"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 40,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 1,
-    baseProbability: 50,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.1,
-    trustModifier: 0.2,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [],
-    
-    // Success outcome
-    success: {
-        intelligence: 5,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 10
-    },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 5
-    }
-  },
-  maintainSafeYouthProvision: {
-    id: "ESC-YW-002",
-    name: "Maintain Safe Youth Provision",
-    description:"Work with youth service staff and community partners to maintain access to safe youth provision as community tensions escalate. Although reviewing safety arrangements and coordinating resources requires additional time, it may help young people continue accessing trusted adults, safe spaces and essential support, while strengthening collaboration between services.",
-    
-    passage: "MaintainSafeYouthProvision",
-    
-    phase:"Escalation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_009"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.0,
-    trustModifier: 0.2,
-    wellBeingModifier: 0.2,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [
+    "dependency": [
       {
-          intervention: "assessSafetyOfStreetBasedYouthWork",
-          outcome: "completed",
-          probabilityBonus: 5
+        "intervention": "engageWithYoungPeople",
+        "outcome": "completed"
+      }
+    ],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 55,
+    "intelligenceModifier": 0,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.3,
+    "success": {
+      "intelligence": 0,
+      "trust": 10,
+      "wellbeing": 10,
+      "collaboration": 5
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
+  "reviewSocialMedia": {
+    "id": "MOT-YW-005",
+    "name": "Review Social Media",
+    "description": "Review social media conversations on platforms commonly used by local young people to identify emerging concerns, rumours and potentially harmful narratives. This is a relatively quick intervention that may provide valuable early intelligence and help build a clearer picture of developing community tensions.",
+    "passage": "ReviewSocialMedia",
+    "phase": "Motivation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_011"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 70,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0,
+    "success": {
+      "intelligence": 10,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
+  "continueMonitoring": {
+    "id": "MOT-YW-006",
+    "name": "Continue Monitoring",
+    "description": "Continue monitoring emerging community tensions through existing youth work contacts and community networks. This requires relatively little additional time and may help identify recurring concerns, distinguish reliable information from rumours and maintain awareness of developing risks.",
+    "passage": "ContinueMonitoring",
+    "phase": "Motivation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_013"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 50,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0,
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 0,
+      "wellbeing": -5,
+      "collaboration": 0
+    }
+  },
+  "engageWithYoungPeopleAtRisk": {
+    "id": "MOB-YW-001",
+    "name": "Engage With Young People At Risk",
+    "description": "Engage with young people at risk of becoming involved in disorder through youth services, trusted community contacts and street-based outreach. Although this requires a greater time commitment, it may help identify emerging concerns, challenge misinformation, strengthen trusted relationships and support young people's wellbeing.",
+    "passage": "EngageWithYoungPeopleAtRisk",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_020"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 3,
+    "baseProbability": 55,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.3,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [
+      {
+        "intervention": "engageWithYoungPeople",
+        "outcome": "completed",
+        "probabilityBonus": 10
+      }
+    ],
+    "success": {
+      "intelligence": 10,
+      "trust": 10,
+      "wellbeing": 10,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 5,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 0
+    }
+  },
+  "organiseDiversionaryActivities": {
+    "id": "MOB-YW-002",
+    "name": "Organise Diversionary Activities",
+    "description": "Work with local youth services and community organisations to arrange diversionary activities, including trips away from areas of increasing tension. Although this requires additional time and coordination, it may provide safer alternatives to potentially confrontational gatherings, strengthen support networks and promote young people's wellbeing.",
+    "passage": "OrganiseDiversionaryActivities",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_022"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 40,
+    "timeCost": 3,
+    "baseProbability": 55,
+    "intelligenceModifier": 0,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0.2,
+    "collaborationModifier": 0.3,
+    "conditionalModifiers": [
+      {
+        "intervention": "checkExtendedProvision",
+        "outcome": "completed",
+        "probabilityBonus": 5
       },
       {
-          intervention: "assessSafetyOfStreetBasedYouthWork",
-          outcome: "success",
-          probabilityBonus: 5
+        "intervention": "checkExtendedProvision",
+        "outcome": "success",
+        "probabilityBonus": 5
       }
-	],
-    
-    // Success outcome
-    success: {
-        intelligence: 0,
-        trust: 10,
-        wellbeing: 10,
-        collaboration: 5
+    ],
+    "success": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 10,
+      "collaboration": 5
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 5,
-        wellbeing: 5,
-        collaboration: 5
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 5,
+      "collaboration": 2
     }
   },
-  coordinateCommunitySafetyResponses: {
-    id: "ESC-YW-003",
-    name: "Coordinate Community Safety Responses",
-    description:"Coordinate with police, youth services, community organisations and other stakeholders to address emerging safety concerns. Although this requires time to share information and agree on appropriate responses, it may help identify high-risk locations, strengthen multi-agency collaboration and improve coordination of protective measures.",
-    
-    passage: "CoordinateCommunitySafetyResponses",
-    
-    phase:"Escalation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_026"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:50,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.0,
-    wellBeingModifier: 0.0,
-    collaborationModifier: 0.5,
-
-    conditionalModifiers: [ 
-        {
-            intervention: "coordinateWithStakeholders",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "coordinateWithStakeholders",
-            outcome: "success",
-            probabilityBonus: 5
-        }],
-    
-    // Success outcome
-    success: {
-        intelligence: 10,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 15
+  "coordinateWithStakeholders": {
+    "id": "MOB-YW-003",
+    "name": "Coordinate With Stakeholders",
+    "description": "Coordinate with youth services, community organisations, neighbourhood policing teams and other stakeholders to address emerging tensions. Although bringing different organisations together requires time and coordination, it may improve information sharing, strengthen collaboration and help establish a more consistent approach to preventative action.",
+    "passage": "CoordinateWithStakeholders",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_016"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 50,
+    "timeCost": 2,
+    "baseProbability": 55,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.3,
+    "conditionalModifiers": [
+      {
+        "intervention": "shareConcernsWithCommunityPolice",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "shareConcernsWithCommunityPolice",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 15
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 0,
-        wellbeing: 0,
-        collaboration: 5
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 5
     }
   },
-  provideTargetedSupportToVulnerableYoungPeople: {
-    id: "ESC-YW-004",
-    name: "Provide Targeted Support to Vulnerable Young People",
-    description:"Work with youth workers and support services to identify and assist young people vulnerable to intimidation, coercion or involvement in disorder. Although identifying individual needs and arranging appropriate support requires time and careful coordination, it may strengthen trusted relationships, improve safeguarding arrangements and help protect vulnerable young people's wellbeing.",
-    
-    passage: "ProvideTargetedSupportToVulnerableYoungPeople",
-    
-    phase:"Escalation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_020"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 3,
-    baseProbability: 50,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.3,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [ 
-        {
-            intervention: "engageWithYoungPeopleAtRisk",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "engageWithYoungPeopleAtRisk",
-            outcome: "success",
-            probabilityBonus: 5
-        }],
-    
-    // Success outcome
-    success: {
-        intelligence: 0,
-        trust: 10,
-        wellbeing: 10,
-        collaboration: 0
+  "challengeHarmfulNarratives": {
+    "id": "MOB-YW-004",
+    "name": "Challenge Harmful Narratives",
+    "description": "Work with young people, youth organisations and trusted community contacts to challenge harmful rumours and inflammatory messages circulating locally and online. Although this requires time and careful engagement, it may help address misinformation, strengthen trusted relationships and support community wellbeing by encouraging more informed and constructive conversations.",
+    "passage": "ChallengeHarmfulNarratives",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_012"
+    ],
+    "dependency": [],
+    "minIntelligence": 40,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 45,
+    "intelligenceModifier": 0.3,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [
+      {
+        "intervention": "reviewSocialMedia",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "reviewSocialMedia",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 10,
+      "collaboration": 0
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 5,
-        wellbeing: 5,
-        collaboration: 0
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": -5,
+      "wellbeing": 0,
+      "collaboration": 0
     }
   },
-  communicateSafetyInformationAndCounterRumours: {
-    id: "ESC-YW-005",
-    name: "Communicate Safety Information and Counter Rumours",
-    description:"Work with youth workers, community organisations and trusted contacts to share accurate safety information and challenge harmful rumours. Although verifying information and coordinating communication requires time, it may help reduce confusion, improve awareness of emerging risks and strengthen trust in reliable sources of information.",
-    
-    passage: "CommunicateSafetyInformationAndCounterRumours",
-    
-    phase:"Escalation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_012"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 40,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 45,
-
-    // Probability Modifiers
-    intelligenceModifier: 0.2,
-    trustModifier: 0.2,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0,
-
-    conditionalModifiers: [ 
-        {
-            intervention: "challengeHarmfulNarratives",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "challengeHarmfulNarratives",
-            outcome: "success",
-            probabilityBonus: 5
-        }],
-    
-    // Success outcome
-    success: {
-        intelligence: 10,
-        trust: 10,
-        wellbeing: 0,
-        collaboration: 0
+  "conductTargetedOutreach": {
+    "id": "MOB-YW-005",
+    "name": "Conduct Targeted Outreach",
+    "description": "Conduct targeted outreach in safe community spaces to engage young people who may not regularly access local youth services. Although reaching these individuals requires additional time and effort, it may help identify emerging concerns, build trusted relationships and connect vulnerable young people with appropriate support before tensions escalate.",
+    "passage": "ConductTargetedOutreach",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_025"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 60,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [
+      {
+        "intervention": "conductTemperatureChecks",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "conductTemperatureChecks",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 10,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 0
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 5,
-        wellbeing: 0,
-        collaboration: 0
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 2,
+      "wellbeing": 0,
+      "collaboration": 0
     }
   },
-  arrangeSafeAlternativeActivities: {
-    id: "ESC-YW-006",
-    name: "Arrange Safe Alternative Activities",
-    description:"Work with youth services and community partners to arrange safe alternative activities for young people at risk of becoming involved in disorder. Although organising suitable locations, transport and supervision requires time and coordination, it may provide safer opportunities for engagement, maintain trusted relationships and strengthen collaboration between community services.",
-    
-    passage: "ArrangeSafeAlternativeActivities",
-    
-    phase:"Escalation",
-    stakeholder:"YouthWorker",
-    
-    researchInsights: ["insight_007"],
-      
-    // Availability Requirements
-    dependency:[],
-    minIntelligence: 0,
-    minTrust: 0,
-    minWellbeing: 0,
-    minCollaboration:0,
-    
-    // Time and Probability
-    timeCost: 2,
-    baseProbability: 55,
-
-    // Probability Modifiers
-    intelligenceModifier: 0,
-    trustModifier: 0.2,
-    wellBeingModifier: 0.1,
-    collaborationModifier: 0.3,
-
-    conditionalModifiers: [ 
-        {
-            intervention: "organiseDiversionaryActivities",
-            outcome: "completed",
-            probabilityBonus: 5
-        },
-        {
-            intervention: "organiseDiversionaryActivities",
-            outcome: "success",
-            probabilityBonus: 5
-        }],
-    
-    // Success outcome
-    success: {
-        intelligence: 0,
-        trust: 10,
-        wellbeing: 5,
-        collaboration: 10
+  "coordinateSafeguardingSupport": {
+    "id": "MOB-YW-006",
+    "name": "Coordinate Safeguarding Support",
+    "description": "Coordinate with safeguarding professionals, youth services and community partners to identify and support young people at risk of pressure, coercion or exploitation. Although this requires a greater commitment of time and coordination, it may help identify vulnerable individuals, strengthen multi-agency responses and establish appropriate support arrangements to protect young people's wellbeing.",
+    "passage": "CoordinateSafeguardingSupport",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_019"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 3,
+    "baseProbability": 55,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.5,
+    "conditionalModifiers": [
+      {
+        "intervention": "engageWithYoungPeopleAtRisk",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "engageWithYoungPeopleAtRisk",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 10,
+      "collaboration": 10
     },
-
-  	// Limited outcome
-    limitedOutcome: {
-        intelligence: 0,
-        trust: 5,
-        wellbeing: 0,
-        collaboration: 5
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 5
+    }
+  },
+  "assessSafetyOfStreetBasedYouthWork": {
+    "id": "ESC-YW-001",
+    "name": "Assess Safety of Street-Based Youth Work",
+    "description": "Assess the safety of continuing street-based youth work as community tensions escalate, consulting youth workers and community contacts to identify potential risks. This is a relatively quick intervention that may improve awareness of emerging threats, inform safer outreach decisions and strengthen coordination around appropriate safety measures.",
+    "passage": "AssessSafetyOfStreetBasedYouthWork",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_010"
+    ],
+    "dependency": [],
+    "minIntelligence": 40,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 50,
+    "intelligenceModifier": 0.1,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [],
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 10
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 5
+    }
+  },
+  "maintainSafeYouthProvision": {
+    "id": "ESC-YW-002",
+    "name": "Maintain Safe Youth Provision",
+    "description": "Work with youth service staff and community partners to maintain access to safe youth provision as community tensions escalate. Although reviewing safety arrangements and coordinating resources requires additional time, it may help young people continue accessing trusted adults, safe spaces and essential support, while strengthening collaboration between services.",
+    "passage": "MaintainSafeYouthProvision",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_009"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 55,
+    "intelligenceModifier": 0,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0.2,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [
+      {
+        "intervention": "assessSafetyOfStreetBasedYouthWork",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "assessSafetyOfStreetBasedYouthWork",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 0,
+      "trust": 10,
+      "wellbeing": 10,
+      "collaboration": 5
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 5
+    }
+  },
+  "coordinateCommunitySafetyResponses": {
+    "id": "ESC-YW-003",
+    "name": "Coordinate Community Safety Responses",
+    "description": "Coordinate with police, youth services, community organisations and other stakeholders to address emerging safety concerns. Although this requires time to share information and agree on appropriate responses, it may help identify high-risk locations, strengthen multi-agency collaboration and improve coordination of protective measures.",
+    "passage": "CoordinateCommunitySafetyResponses",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_026"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 50,
+    "timeCost": 2,
+    "baseProbability": 55,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.5,
+    "conditionalModifiers": [
+      {
+        "intervention": "coordinateWithStakeholders",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "coordinateWithStakeholders",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 10,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 15
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 5
+    }
+  },
+  "provideTargetedSupportToVulnerableYoungPeople": {
+    "id": "ESC-YW-004",
+    "name": "Provide Targeted Support to Vulnerable Young People",
+    "description": "Support young people at risk of intimidation, coercion or harm",
+    "passage": "ProvideTargetedSupportToVulnerableYoungPeople",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_020"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 3,
+    "baseProbability": 50,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.3,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [
+      {
+        "intervention": "engageWithYoungPeopleAtRisk",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "engageWithYoungPeopleAtRisk",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 0,
+      "trust": 10,
+      "wellbeing": 10,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 0
+    }
+  },
+  "communicateSafetyInformationandCounterRumours": {
+    "id": "ESC-YW-005",
+    "name": "Communicate Safety Information and Counter Rumours",
+    "description": "Share reliable information and address harmful rumours",
+    "passage": "CommunicateSafetyInformationAndCounterRumours",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_012"
+    ],
+    "dependency": [],
+    "minIntelligence": 40,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 45,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [
+      {
+        "intervention": "challengeHarmfulNarratives",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "challengeHarmfulNarratives",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 10,
+      "trust": 10,
+      "wellbeing": 0,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
+  "arrangeSafeAlternativeActivities": {
+    "id": "ESC-YW-006",
+    "name": "Arrange Safe Alternative Activities",
+    "description": "Provide safe alternatives to gathering near potential flashpoints",
+    "passage": "ArrangeSafeAlternativeActivities",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_007"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 55,
+    "intelligenceModifier": 0,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0.3,
+    "conditionalModifiers": [
+      {
+        "intervention": "organiseDiversionaryActivities",
+        "outcome": "completed",
+        "probabilityBonus": 5
+      },
+      {
+        "intervention": "organiseDiversionaryActivities",
+        "outcome": "success",
+        "probabilityBonus": 5
+      }
+    ],
+    "success": {
+      "intelligence": 0,
+      "trust": 10,
+      "wellbeing": 5,
+      "collaboration": 10
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 0,
+      "collaboration": 5
     }
   }
-  
-  
-}
-;
+};
+
 
 setup.phaseTransitions = {
-    Mobilisation: {
-        fromPhase: "Motivation",
-        timeAllocation: 8,
-
-        transitionSummary: {
-            high: "Established relationships and support networks are helping maintain communication and provide opportunities for early preventative action.",
-
-            moderate: "Existing community support structures remain active, but growing uncertainty and frustration are placing additional pressure on relationships and preventative efforts.",
-
-            low: "With community relationships and support structures already under pressure, emerging tensions are becoming increasingly difficult to address."
-        },
-      
-        resilienceChanges: {
-            high: {
-                intelligence: -5,
-                trust: -5,
-                wellbeing: -5,
-                collaboration: 0
-            },
-            moderate: {
-                intelligence: -8,
-                trust: -8,
-                wellbeing: -8,
-                collaboration: 0
-            },
-            low: {
-                intelligence: -11,
-                trust: -11,
-                wellbeing: -11,
-                collaboration: 0
-            }
-        },
-
-        conditionalChanges: []
+  "Mobilisation": {
+    "fromPhase": "Motivation",
+    "timeAllocation": 8,
+    "transitionSummary": {
+      "high": "Established relationships and support networks are helping maintain communication and provide opportunities for early preventative action.",
+      "moderate": "Existing community support structures remain active, but growing uncertainty and frustration are placing additional pressure on relationships and preventative efforts.",
+      "low": "With community relationships and support structures already under pressure, emerging tensions are becoming increasingly difficult to address."
     },
+    "resilienceChanges": {
+      "high": {
+        "intelligence": -5,
+        "trust": -5,
+        "wellbeing": -5,
+        "collaboration": 0
+      },
+      "moderate": {
+        "intelligence": -8,
+        "trust": -8,
+        "wellbeing": -8,
+        "collaboration": 0
+      },
+      "low": {
+        "intelligence": -11,
+        "trust": -11,
+        "wellbeing": -11,
+        "collaboration": 0
+      }
+    },
+    "conditionalChanges": []
+  },
+  "Escalation": {
+    "fromPhase": "Mobilisation",
+    "timeAllocation": 6,
+    "transitionSummary": {
+      "high": "Established relationships and support structures are helping limit the impact of escalating tensions, although the situation remains unpredictable.",
+      "moderate": "Increasing hostility and uncertainty are placing additional pressure on community relationships and support services, making effective responses more difficult.",
+      "low": "Existing vulnerabilities and strained support structures are making it increasingly difficult to protect vulnerable individuals and respond to emerging threats."
+    },
+    "resilienceChanges": {
+      "high": {
+        "intelligence": -8,
+        "trust": -8,
+        "wellbeing": -8,
+        "collaboration": 0
+      },
+      "moderate": {
+        "intelligence": -12,
+        "trust": -12,
+        "wellbeing": -12,
+        "collaboration": 0
+      },
+      "low": {
+        "intelligence": -16,
+        "trust": -16,
+        "wellbeing": -16,
+        "collaboration": 0
+      }
+    },
+    "conditionalChanges": []
+  }
+};
 
-    Escalation: {
-        fromPhase: "Mobilisation",
-        timeAllocation: 6,
+setup.resilienceThresholds = {
+  "high": 70,
+  "moderate": 50
+};
 
-        transitionSummary: {
-            high: "Established relationships and support structures are helping limit the impact of escalating tensions, although the situation remains unpredictable.",
-
-            moderate: "Increasing hostility and uncertainty are placing additional pressure on community relationships and support services, making effective responses more difficult.",
-
-            low: "Existing vulnerabilities and strained support structures are making it increasingly difficult to protect vulnerable individuals and respond to emerging threats."
-        },
-      
-        resilienceChanges: {
-            high: {
-                intelligence: -8,
-                trust: -8,
-                wellbeing: -8,
-                collaboration: 0
-            },
-            moderate: {
-                intelligence: -12,
-                trust: -12,
-                wellbeing: -12,
-                collaboration: 0
-            },
-            low: {
-                intelligence: -16,
-                trust: -16,
-                wellbeing: -16,
-                collaboration: 0
-            }
-        },
-
-        conditionalChanges: []
-    }
+setup.getResilienceLevel = function (resilience) {
+    if (resilience >= setup.resilienceThresholds.high) return "high";
+    if (resilience >= setup.resilienceThresholds.moderate) return "moderate";
+    return "low";
 };
 
 
@@ -1650,6 +1445,46 @@ setup.getResilienceLevel = function (resilience) {
     }
 
     return "low";
+};
+
+// Options: "numeric", "qualitative", "hidden"
+setup.probabilityDisplayMode = "qualitative";
+
+setup.probabilityThresholds = {
+    high: 70,
+    moderate: 40
+};
+
+setup.getProbabilityLabel = function (probability) {
+    if (probability >= setup.probabilityThresholds.high) {
+        return "High";
+    }
+
+    if (probability >= setup.probabilityThresholds.moderate) {
+        return "Moderate";
+    }
+
+    return "Low";
+};
+
+setup.getProbabilityDisplay = function (id) {
+    const probability =
+        setup.calculateInterventionProbability(id);
+
+    if (probability === null) {
+        return "";
+    }
+
+    switch (setup.probabilityDisplayMode) {
+        case "numeric":
+            return Math.round(probability) + "%";
+
+        case "qualitative":
+            return setup.getProbabilityLabel(probability);
+
+        default:
+            return "";
+    }
 };
 
 setup.researchInsights = {
@@ -2359,7 +2194,7 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
 
                 &lt;&lt;if setup.showProbabilities&gt;&gt;
                     &lt;span class=&quot;intervention-probability&quot;&gt;
-                        (Success: &lt;&lt;= setup.calculateInterventionProbability(_id).toFixed(0) &gt;&gt;%)
+                        (Success Probability: &lt;&lt;= setup.getProbabilityDisplay(_id)&gt;&gt;)
                     &lt;/span&gt;
                 &lt;&lt;/if&gt;&gt;
 
@@ -2780,77 +2615,70 @@ However, incomplete information, reluctance to engage and limited resources make
     &lt;&lt;/if&gt;&gt;
 
 &lt;&lt;/if&gt;&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="28" name="HowScoringWorks" tags="" position="1025,300" size="100,100">
-&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="28" name="HowScoringWorks" tags="" position="1025,300" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;hr&gt;
 
-&lt;h2&gt;How Scoring Works&lt;/h2&gt;
+&lt;h2&gt;Understanding the Game&lt;/h2&gt;
 
 &lt;h3&gt;Community Resilience&lt;/h3&gt;
 
 &lt;p&gt;
-Community Resilience represents the community&#39;s overall capacity to respond to emerging tensions and challenges. It is measured from 0 to 100 and influences how the scenario develops.
+Community Resilience represents the community&#39;s capacity to respond to emerging tensions and challenges. It is measured from 0 to 100 and is influenced by four community indicators.
 &lt;/p&gt;
-
-&lt;p&gt;
-Higher resilience can help reduce the impact of escalating circumstances, but does not guarantee a positive outcome.
-&lt;/p&gt;
-
-&lt;p&gt;
-&lt;strong&gt;Learning Through Decisions&lt;/strong&gt;&lt;br&gt;
-Although Community Resilience influences the scenario, achieving the highest score is not the primary objective. The aim is to explore different interventions, consider their consequences and reflect on how decisions can influence developing community tensions.
-&lt;/p&gt;
-
-&lt;h3&gt;Community Indicators&lt;/h3&gt;
 
 &lt;table class=&quot;scoring-table&quot;&gt;
     &lt;tr&gt;
         &lt;th&gt;Indicator&lt;/th&gt;
         &lt;th&gt;Description&lt;/th&gt;
-        &lt;th&gt;Weight&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Intelligence Quality&lt;/td&gt;
         &lt;td&gt;Reliability and usefulness of information&lt;/td&gt;
-        &lt;td&gt;10%&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Stakeholder Trust&lt;/td&gt;
         &lt;td&gt;Community confidence in organisations&lt;/td&gt;
-        &lt;td&gt;30%&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Community Wellbeing&lt;/td&gt;
         &lt;td&gt;Wellbeing and stability of the community&lt;/td&gt;
-        &lt;td&gt;40%&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Collaboration&lt;/td&gt;
         &lt;td&gt;How effectively stakeholders work together&lt;/td&gt;
-        &lt;td&gt;20%&lt;/td&gt;
     &lt;/tr&gt;
 &lt;/table&gt;
 
 &lt;p&gt;
-The percentages show how each indicator contributes
-to the overall &lt;strong&gt;Community Resilience&lt;/strong&gt; score.
+Higher resilience can help reduce the impact of escalating circumstances.
 &lt;/p&gt;
 
 &lt;h3&gt;Making Decisions&lt;/h3&gt;
 
 &lt;p&gt;
-&lt;strong&gt;Limited Time&lt;/strong&gt;&lt;br&gt;
-Every intervention costs Time Units. You cannot undertake every available action.
+&lt;strong&gt;Limited Time:&lt;/strong&gt;
+Each intervention costs Time Units, so you must prioritise your actions.
 &lt;/p&gt;
 
 &lt;p&gt;
-&lt;strong&gt;Uncertain Outcomes&lt;/strong&gt;&lt;br&gt;
-Interventions can produce Successful or Limited outcomes. Success probabilities depend on your current scores and, in some cases, earlier decisions.
+&lt;strong&gt;Uncertain Outcomes:&lt;/strong&gt;
+Interventions can have Successful or Limited outcomes, influenced by current conditions and previous decisions.
 &lt;/p&gt;
 
 &lt;p&gt;
-&lt;strong&gt;Changing Circumstances&lt;/strong&gt;&lt;br&gt;
-Wider events may reduce community indicators, even when interventions succeed. Greater resilience can help limit the impact of these developments.
+&lt;strong&gt;Intervention Requirements:&lt;/strong&gt;
+Some interventions depend on community indicator scores or earlier actions.
+&lt;/p&gt;
+
+&lt;p&gt;
+&lt;strong&gt;Changing Circumstances:&lt;/strong&gt;
+Wider events can affect community indicators as the scenario progresses.
+&lt;/p&gt;
+
+&lt;h3&gt;Learning Through Decisions&lt;/h3&gt;
+
+&lt;p&gt;
+The aim is not simply to achieve the highest score, but to explore different interventions, consider their consequences and reflect on how decisions can influence developing community tensions.
 &lt;/p&gt;
 
 &lt;div class=&quot;scoring-more&quot;&gt;
@@ -2863,22 +2691,46 @@ Wider events may reduce community indicators, even when interventions succeed. G
         &lt;div class=&quot;scoring-more-content&quot;&gt;
 
             &lt;p&gt;
+            &lt;strong&gt;Community Resilience Calculation&lt;/strong&gt;&lt;br&gt;
+            Each community indicator contributes to the overall Community Resilience score according to the following weightings:
+            &lt;/p&gt;
+
+            &lt;table class=&quot;scoring-table&quot;&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;Indicator&lt;/th&gt;
+                    &lt;th&gt;Weight&lt;/th&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;Intelligence Quality&lt;/td&gt;
+                    &lt;td&gt;10%&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;Stakeholder Trust&lt;/td&gt;
+                    &lt;td&gt;30%&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;Community Wellbeing&lt;/td&gt;
+                    &lt;td&gt;40%&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;Collaboration&lt;/td&gt;
+                    &lt;td&gt;20%&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+
+            &lt;p&gt;
             &lt;strong&gt;Intervention Requirements&lt;/strong&gt;&lt;br&gt;
             Some interventions require minimum indicator scores or completion of earlier interventions. These requirements are shown under &lt;strong&gt;Details&lt;/strong&gt;.
             &lt;/p&gt;
 
             &lt;p&gt;
-            &lt;strong&gt;Success Probabilities&lt;/strong&gt;&lt;br&gt;
-            Higher indicator scores can improve the likelihood of success for relevant interventions. Previous interventions may also provide additional bonuses, although success is never guaranteed.
+            &lt;strong&gt;Likelihood of Success&lt;/strong&gt;&lt;br&gt;
+            Higher indicator scores and previous interventions can improve the likelihood of success for relevant interventions. However, success is never guaranteed.
             &lt;/p&gt;
 
             &lt;p&gt;
             &lt;strong&gt;Scenario Developments&lt;/strong&gt;&lt;br&gt;
-            The scenario progresses through different phases. Wider circumstances may negatively affect community indicators. Existing resilience influences the severity of these phase-transition changes.
-            &lt;/p&gt;
-
-            &lt;p class=&quot;scoring-disclaimer&quot;&gt;
-            Scores and probabilities are illustrative gameplay values, not validated predictions of real-world outcomes.
+            Wider circumstances may negatively affect community indicators as the scenario progresses, even when interventions succeed. Existing resilience can help reduce the severity of these changes.
             &lt;/p&gt;
 
         &lt;/div&gt;
@@ -2886,12 +2738,15 @@ Wider events may reduce community indicators, even when interventions succeed. G
 
 &lt;/div&gt;
 
+&lt;p class=&quot;scoring-disclaimer&quot;&gt;
+Scores and probabilities are illustrative gameplay values, not validated predictions of real-world outcomes.
+&lt;/p&gt;
+
 &lt;hr&gt;
 
 [[Continue-&gt;YouthWorker]]
 
-&lt;&lt;/nobr&gt;&gt;
-</tw-passagedata><tw-passagedata pid="29" name="YouthWorker" tags="" position="800,400" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="29" name="YouthWorker" tags="" position="800,400" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;hr&gt;
 &lt;h2&gt;Youth Worker&lt;/h2&gt;
 
