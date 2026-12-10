@@ -331,7 +331,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     white-space: nowrap;
 }
 
-
 /* Expandable scoring information */
 .scoring-more {
     margin: 20px 0 24px;
@@ -370,7 +369,47 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 .scoring-more details[open] > summary {
     list-style-type: disclosure-open;
 }
-</style><script role="script" id="twine-user-script" type="text/twine-javascript">setup.showProbabilities = true;
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">// Options: "numeric", "qualitative", "hidden"
+setup.probabilityDisplayMode = "qualitative";
+
+setup.probabilityThresholds = {
+    high: 70,
+    moderate: 40
+};
+
+setup.getProbabilityLabel = function (probability) {
+
+    if (probability >= setup.probabilityThresholds.high) {
+        return "High";
+    }
+
+    if (probability >= setup.probabilityThresholds.moderate) {
+        return "Moderate";
+    }
+
+    return "Low";
+};
+
+setup.getProbabilityDisplay = function (id) {
+
+    const probability = setup.calculateInterventionProbability(id);
+
+    if (probability === null) {
+        return "";
+    }
+
+    switch (setup.probabilityDisplayMode) {
+
+        case "numeric":
+            return probability.toFixed(0) + "%";
+
+        case "qualitative":
+            return setup.getProbabilityLabel(probability);
+
+        default:
+            return "";
+    }
+};
 
 setup.interventions = {
   "engageWithYoungPeople": {
@@ -548,13 +587,14 @@ setup.interventions = {
       "collaboration": 0
     }
   },
-  "continueMonitoring": {
+  "continueMonitoringMotivation": {
     "id": "MOT-YW-006",
     "name": "Continue Monitoring",
     "description": "Continue monitoring emerging community tensions through existing youth work contacts and community networks. This requires relatively little additional time and may help identify recurring concerns, distinguish reliable information from rumours and maintain awareness of developing risks.",
-    "passage": "ContinueMonitoring",
+    "passage": "ContinueMonitoringMotivation",
     "phase": "Motivation",
     "stakeholder": "YouthWorker",
+    "repeatable": true,
     "researchInsights": [
       "insight_013"
     ],
@@ -578,7 +618,7 @@ setup.interventions = {
     "limitedOutcome": {
       "intelligence": 2,
       "trust": 0,
-      "wellbeing": -5,
+      "wellbeing": 0,
       "collaboration": 0
     }
   },
@@ -853,6 +893,41 @@ setup.interventions = {
       "collaboration": 5
     }
   },
+  "continueMonitoringMobilisation": {
+    "id": "MOB-YW-007",
+    "name": "Continue Monitoring",
+    "description": "Continue monitoring developing community tensions through existing youth work contacts, community networks and online communication. This requires relatively little additional time and may help identify changing attitudes, emerging patterns of mobilisation and concerns requiring further attention.",
+    "passage": "ContinueMonitoringMobilisation",
+    "phase": "Mobilisation",
+    "stakeholder": "YouthWorker",
+    "repeatable": true,
+    "researchInsights": [
+      "insight_013"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 55,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0,
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
   "assessSafetyOfStreetBasedYouthWork": {
     "id": "ESC-YW-001",
     "name": "Assess Safety of Street-Based Youth Work",
@@ -983,7 +1058,7 @@ setup.interventions = {
   "provideTargetedSupportToVulnerableYoungPeople": {
     "id": "ESC-YW-004",
     "name": "Provide Targeted Support to Vulnerable Young People",
-    "description": "Support young people at risk of intimidation, coercion or harm",
+    "description": "Provide targeted support to young people at risk of intimidation, coercion, exploitation or harm as community tensions escalate. Although this requires a greater commitment of time and individual engagement, it may help address immediate concerns, strengthen trusted relationships and reduce young people's vulnerability to harmful situations.",
     "passage": "ProvideTargetedSupportToVulnerableYoungPeople",
     "phase": "Escalation",
     "stakeholder": "YouthWorker",
@@ -1029,7 +1104,7 @@ setup.interventions = {
   "communicateSafetyInformationandCounterRumours": {
     "id": "ESC-YW-005",
     "name": "Communicate Safety Information and Counter Rumours",
-    "description": "Share reliable information and address harmful rumours",
+    "description": "Share reliable safety information with young people and families through established youth services and community networks, whilst addressing harmful rumours and conflicting accounts. Although verifying information and challenging misinformation requires time and careful communication, it may improve understanding of developing risks and strengthen trust in local support services.",
     "passage": "CommunicateSafetyInformationAndCounterRumours",
     "phase": "Escalation",
     "stakeholder": "YouthWorker",
@@ -1075,7 +1150,7 @@ setup.interventions = {
   "arrangeSafeAlternativeActivities": {
     "id": "ESC-YW-006",
     "name": "Arrange Safe Alternative Activities",
-    "description": "Provide safe alternatives to gathering near potential flashpoints",
+    "description": "Work with youth services and community partners to arrange safe alternative activities for young people who might otherwise gather near areas of increasing tension. Although arranging suitable activities requires time and coordination, it may reduce young people's exposure to harmful situations, strengthen trusted relationships and improve collaboration between local services.",
     "passage": "ArrangeSafeAlternativeActivities",
     "phase": "Escalation",
     "stakeholder": "YouthWorker",
@@ -1117,82 +1192,331 @@ setup.interventions = {
       "wellbeing": 0,
       "collaboration": 5
     }
+  },
+    "continueMonitoringEscalation": {
+    "id": "ESC-YW-007",
+    "name": "Continue Monitoring",
+    "description": "Continue monitoring escalating community tensions through trusted contacts and established communication channels. Although opportunities for direct engagement may become increasingly restricted, this may help maintain situational awareness and identify emerging risks to young people and the wider community.",
+    "passage": "ContinueMonitoringEscalation",
+    "phase": "Escalation",
+    "stakeholder": "YouthWorker",
+    "repeatable": true,
+    "researchInsights": [
+      "insight_013"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 50,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.1,
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
+  "maintainSafeYouthCentreProvision": {
+    "id": "INC-YW-001",
+    "name": "Maintain Safe Youth Centre Provision",
+    "description": "Maintain access to local youth centre provision where it remains safe to operate during the ongoing disorder. Although maintaining services under challenging circumstances requires considerable time and resources, it may provide young people with a safe and supportive environment, maintain trusted relationships and reduce their exposure to harm.",
+    "passage": "MaintainSafeYouthCentreProvision",
+    "phase": "Incident",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_009"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 3,
+    "baseProbability": 50,
+    "intelligenceModifier": 0.1,
+    "trustModifier": 0.3,
+    "wellBeingModifier": 0.1,
+    "collaborationModifier": 0.2,
+    "conditionalModifiers": [],
+    "success": {
+      "intelligence": 0,
+      "trust": 10,
+      "wellbeing": 15,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 0
+    }
+  },
+  "conductRemoteEngagementAndSafetyChecks": {
+    "id": "INC-YW-002",
+    "name": "Conduct Remote Engagement and Safety Checks",
+    "description": "Maintain contact with young people and families through telephone calls, online communication and established community networks where direct engagement is no longer safe. Although opportunities for meaningful engagement may be restricted, this may help identify immediate safety concerns, provide reassurance and maintain trusted relationships during the ongoing disorder.",
+    "passage": "ConductRemoteEngagementAndSafetyChecks",
+    "phase": "Incident",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_018"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 65,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.3,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [],
+    "success": {
+      "intelligence": 5,
+      "trust": 5,
+      "wellbeing": 5,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 2,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
+  "coordinateUrgentSafeguardingSupport": {
+    "id": "INC-YW-003",
+    "name": "Coordinate Urgent Safeguarding Support",
+    "description": "Work with safeguarding professionals, community police and other relevant services to respond to immediate concerns involving young people at risk of intimidation, exploitation or harm. Although coordinating support during ongoing disorder may be challenging, it may improve awareness of safeguarding concerns, strengthen multi-agency responses and help protect vulnerable young people.",
+    "passage": "CoordinateUrgentSafeguardingSupport",
+    "phase": "Incident",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_019"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 2,
+    "baseProbability": 50,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.1,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.4,
+    "conditionalModifiers": [],
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 10,
+      "collaboration": 10
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 5,
+      "collaboration": 0
+    }
+  },
+  "withdrawStreetBasedYouthWork": {
+    "id": "INC-YW-004",
+    "name": "Withdraw Street Based Youth Work",
+    "description": "Suspend street-based youth work where ongoing disorder presents an unacceptable risk to staff and young people, redirecting resources towards safer forms of engagement. Although withdrawing from affected areas may reduce opportunities for direct engagement and information gathering, it may help protect young people and staff from harm. Maintaining communication and alternative support will be important to preserving existing trusted relationships.",
+    "passage": "WithdrawStreetBasedYouthWork",
+    "phase": "Incident",
+    "stakeholder": "YouthWorker",
+    "researchInsights": [
+      "insight_006"
+    ],
+    "dependency": [],
+    "minIntelligence": 0.3,
+    "minTrust": 0.1,
+    "minWellbeing": 0,
+    "minCollaboration": 0.2,
+    "timeCost": 1,
+    "baseProbability": 80,
+    "intelligenceModifier": 0,
+    "trustModifier": 0,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0,
+    "conditionalModifiers": [],
+    "success": {
+      "intelligence": -5,
+      "trust": 0,
+      "wellbeing": 5,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": -5,
+      "trust": -5,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
+  },
+  "continueMonitoringIncident": {
+    "id": "INC-YW-005",
+    "name": "Continue Monitoring",
+    "description": "Continue monitoring the ongoing disorder through established community contacts, partner organisations and safe communication channels. Although opportunities for direct observation and engagement are limited, this may help maintain awareness of immediate safety concerns and identify emerging safeguarding needs.",
+    "passage": "ContinueMonitoringIncident",
+    "phase": "Incident",
+    "stakeholder": "YouthWorker",
+    "repeatable": true,
+    "researchInsights": [
+      "insight_013"
+    ],
+    "dependency": [],
+    "minIntelligence": 0,
+    "minTrust": 0,
+    "minWellbeing": 0,
+    "minCollaboration": 0,
+    "timeCost": 1,
+    "baseProbability": 45,
+    "intelligenceModifier": 0.2,
+    "trustModifier": 0.2,
+    "wellBeingModifier": 0,
+    "collaborationModifier": 0.2,
+    "success": {
+      "intelligence": 5,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    },
+    "limitedOutcome": {
+      "intelligence": 0,
+      "trust": 0,
+      "wellbeing": 0,
+      "collaboration": 0
+    }
   }
 };
 
 
 setup.phaseTransitions = {
-  "Mobilisation": {
-    "fromPhase": "Motivation",
-    "timeAllocation": 8,
-    "transitionSummary": {
-      "high": "Established relationships and support networks are helping maintain communication and provide opportunities for early preventative action.",
-      "moderate": "Existing community support structures remain active, but growing uncertainty and frustration are placing additional pressure on relationships and preventative efforts.",
-      "low": "With community relationships and support structures already under pressure, emerging tensions are becoming increasingly difficult to address."
-    },
-    "resilienceChanges": {
-      "high": {
-        "intelligence": -5,
-        "trust": -5,
-        "wellbeing": -5,
-        "collaboration": 0
-      },
-      "moderate": {
-        "intelligence": -8,
-        "trust": -8,
-        "wellbeing": -8,
-        "collaboration": 0
-      },
-      "low": {
-        "intelligence": -11,
-        "trust": -11,
-        "wellbeing": -11,
-        "collaboration": 0
-      }
-    },
-    "conditionalChanges": []
-  },
-  "Escalation": {
-    "fromPhase": "Mobilisation",
-    "timeAllocation": 6,
-    "transitionSummary": {
-      "high": "Established relationships and support structures are helping limit the impact of escalating tensions, although the situation remains unpredictable.",
-      "moderate": "Increasing hostility and uncertainty are placing additional pressure on community relationships and support services, making effective responses more difficult.",
-      "low": "Existing vulnerabilities and strained support structures are making it increasingly difficult to protect vulnerable individuals and respond to emerging threats."
-    },
-    "resilienceChanges": {
-      "high": {
-        "intelligence": -8,
-        "trust": -8,
-        "wellbeing": -8,
-        "collaboration": 0
-      },
-      "moderate": {
-        "intelligence": -12,
-        "trust": -12,
-        "wellbeing": -12,
-        "collaboration": 0
-      },
-      "low": {
-        "intelligence": -16,
-        "trust": -16,
-        "wellbeing": -16,
-        "collaboration": 0
-      }
-    },
-    "conditionalChanges": []
-  }
-};
+    Mobilisation: {
+        fromPhase: "Motivation",
+        timeAllocation: 8,
 
-setup.resilienceThresholds = {
-  "high": 70,
-  "moderate": 50
-};
+        transitionSummary: {
+            high: "Established relationships and support networks are helping maintain communication and provide opportunities for early preventative action.",
 
-setup.getResilienceLevel = function (resilience) {
-    if (resilience >= setup.resilienceThresholds.high) return "high";
-    if (resilience >= setup.resilienceThresholds.moderate) return "moderate";
-    return "low";
+            moderate: "Existing community support structures remain active, but growing uncertainty and frustration are placing additional pressure on relationships and preventative efforts.",
+
+            low: "With community relationships and support structures already under pressure, emerging tensions are becoming increasingly difficult to address."
+        },
+      
+        resilienceChanges: {
+            high: {
+                intelligence: -5,
+                trust: -5,
+                wellbeing: -5,
+                collaboration: -5
+            },
+            moderate: {
+                intelligence: -8,
+                trust: -8,
+                wellbeing: -8,
+                collaboration: -8
+            },
+            low: {
+                intelligence: -11,
+                trust: -11,
+                wellbeing: -11,
+                collaboration: -11
+            }
+        },
+
+        conditionalChanges: []
+    },
+
+    Escalation: {
+        fromPhase: "Mobilisation",
+        timeAllocation: 6,
+
+        transitionSummary: {
+            high: "Established relationships and support structures are helping limit the impact of escalating tensions, although the situation remains unpredictable.",
+
+            moderate: "Increasing hostility and uncertainty are placing additional pressure on community relationships and support services, making effective responses more difficult.",
+
+            low: "Existing vulnerabilities and strained support structures are making it increasingly difficult to protect vulnerable individuals and respond to emerging threats."
+        },
+      
+        resilienceChanges: {
+            high: {
+                intelligence: -8,
+                trust: -8,
+                wellbeing: -8,
+                collaboration: -8
+            },
+            moderate: {
+                intelligence: -12,
+                trust: -12,
+                wellbeing: -12,
+                collaboration: -12
+            },
+            low: {
+                intelligence: -16,
+                trust: -16,
+                wellbeing: -16,
+                collaboration: -16
+            }
+        },
+
+        conditionalChanges: []
+    },
+  
+  
+      Incident: {
+        fromPhase: "Escalation",
+        timeAllocation: 4,
+
+        transitionSummary: {
+            high: "Established relationships and protective networks are helping limit the impact of the ongoing disorder, maintain essential support services and coordinate responses to immediate safety concerns.",
+
+            moderate: "The outbreak of serious disorder is placing considerable pressure on community relationships and support services, restricting opportunities to protect vulnerable individuals and coordinate effective responses.",
+
+            low: "Serious disorder is placing further strain on already weakened community support structures, increasing exposure to harm and severely limiting the capacity to provide timely and coordinated support."
+        },
+      
+        resilienceChanges: {
+            high: {
+                intelligence: -8,
+                trust: -8,
+                wellbeing: -8,
+                collaboration: -8
+            },
+            moderate: {
+                intelligence: -12,
+                trust: -12,
+                wellbeing: -12,
+                collaboration: -12
+            },
+            low: {
+                intelligence: -16,
+                trust: -16,
+                wellbeing: -16,
+                collaboration: -16
+            }
+        },
+
+        conditionalChanges: []
+    }
+  
+  
 };
 
 
@@ -1209,7 +1533,7 @@ setup.performIntervention = function (id) {
     v.completed = {};
   }
 
-  if (v.completed[id]) {
+  if (v.completed[id] && !intervention.repeatable) {
       return null;
   }
 
@@ -1238,9 +1562,28 @@ setup.performIntervention = function (id) {
   }
 
   // Record completion and return the outcome.
+  const previous = v.completed[id] || {};
+
   v.completed[id] = {
-    	succeeded: succeeded
-	};
+      succeeded: succeeded,
+      attempts: (previous.attempts || 0) + 1,
+      successes: (previous.successes || 0) + (succeeded ? 1 : 0)
+  };
+  
+  // Initialise intervention history if required.
+  if (!Array.isArray(v.interventionHistory)) {
+      v.interventionHistory = [];
+  }
+
+  // Record each individual intervention attempt.
+  v.interventionHistory.push({
+      id: id,
+      phase: intervention.phase,
+      stakeholder: intervention.stakeholder,
+      succeeded: succeeded,
+      probability: probability,
+      changes: { ...changes }
+  });
 
   return {
       succeeded: succeeded,
@@ -1301,7 +1644,7 @@ setup.getInterventionStatus = function (id) {
     }
 
     // Already attempted, regardless of outcome
-    if (v.completed[id]) {
+    if (v.completed[id] && !intervention.repeatable) {
         return "completed";
     }
 
@@ -1445,46 +1788,6 @@ setup.getResilienceLevel = function (resilience) {
     }
 
     return "low";
-};
-
-// Options: "numeric", "qualitative", "hidden"
-setup.probabilityDisplayMode = "qualitative";
-
-setup.probabilityThresholds = {
-    high: 70,
-    moderate: 40
-};
-
-setup.getProbabilityLabel = function (probability) {
-    if (probability >= setup.probabilityThresholds.high) {
-        return "High";
-    }
-
-    if (probability >= setup.probabilityThresholds.moderate) {
-        return "Moderate";
-    }
-
-    return "Low";
-};
-
-setup.getProbabilityDisplay = function (id) {
-    const probability =
-        setup.calculateInterventionProbability(id);
-
-    if (probability === null) {
-        return "";
-    }
-
-    switch (setup.probabilityDisplayMode) {
-        case "numeric":
-            return Math.round(probability) + "%";
-
-        case "qualitative":
-            return setup.getProbabilityLabel(probability);
-
-        default:
-            return "";
-    }
 };
 
 setup.researchInsights = {
@@ -1819,6 +2122,7 @@ setup.researchInsights = {
 &lt;&lt;set $timeRemaining = 8&gt;&gt;
 
 &lt;&lt;set $completed = {}&gt;&gt;
+&lt;&lt;set $interventionHistory = []&gt;&gt;
 &lt;&lt;set $result = null&gt;&gt;
 
 &lt;&lt;set $currentPhase = &quot;Motivation&quot;&gt;&gt;
@@ -2008,9 +2312,9 @@ Although similar concerns have been raised by other community contacts, the avai
 
 
 
-</tw-passagedata><tw-passagedata pid="8" name="ContinueMonitoring" tags="" position="1700,600" size="100,100">&lt;&lt;nobr&gt;&gt;
+</tw-passagedata><tw-passagedata pid="8" name="ContinueMonitoringMotivation" tags="" position="1700,600" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;hr&gt;
-&lt;&lt;set $result = setup.performIntervention(&quot;continueMonitoring&quot;)&gt;&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;continueMonitoringMotivation&quot;)&gt;&gt;
 
 &lt;&lt;if $result === null&gt;&gt;
     This intervention is unavailable.
@@ -2029,7 +2333,7 @@ However, reports remain inconsistent and largely based on speculation, providing
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if $result !== null&gt;&gt;
 	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
-    &lt;&lt;set _intervention = setup.interventions.continueMonitoring&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.continueMonitoringMotivation&gt;&gt;
     &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;hr&gt;
@@ -2116,12 +2420,18 @@ Throughout the scenario, you will make decisions from professional perspectives.
 
 &lt;h3&gt;Your Interventions&lt;/h3&gt;
 
-&lt;&lt;for _id, _result range $completed&gt;&gt;
+&lt;&lt;set _count = 0&gt;&gt;
+
+&lt;&lt;for _result range $interventionHistory&gt;&gt;
+
+    &lt;&lt;set _id = _result.id&gt;&gt;
     &lt;&lt;set _intervention = setup.interventions[_id]&gt;&gt;
 
     &lt;&lt;if _intervention &amp;&amp;
-          _intervention.phase === $currentPhase &amp;&amp;
-          _intervention.stakeholder === $currentStakeholder&gt;&gt;
+          _result.phase === $currentPhase &amp;&amp;
+          _result.stakeholder === $currentStakeholder&gt;&gt;
+
+        &lt;&lt;set _count += 1&gt;&gt;
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
@@ -2131,6 +2441,7 @@ Throughout the scenario, you will make decisions from professional perspectives.
         &lt;/div&gt;
 
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
 
 &lt;&lt;if _count === 0&gt;&gt;
@@ -2138,18 +2449,22 @@ Throughout the scenario, you will make decisions from professional perspectives.
 &lt;&lt;/if&gt;&gt;
 
 &lt;h3&gt;Interventions Not Selected&lt;/h3&gt;
+
 &lt;&lt;for _id, _intervention range setup.interventions&gt;&gt;
 
     &lt;&lt;if _intervention.phase === $currentPhase &amp;&amp;
           _intervention.stakeholder === $currentStakeholder &amp;&amp;
           !$completed[_id]&gt;&gt;
 
-		&lt;div class=&quot;debrief-entry&quot;&gt;
-        	&lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt;
-		 	&lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
-         &lt;/div&gt;
+        &lt;div class=&quot;debrief-entry&quot;&gt;
+            &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt;
+            &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
+        &lt;/div&gt;
+
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
+
 &lt;hr&gt;
 [[Continue-&gt;MobilisationTransition]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="12" name="GameScores" tags="" position="2125,200" size="100,100">&lt;&lt;nobr&gt;&gt;
@@ -2192,11 +2507,11 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
                     &lt;&lt;link _label _intervention.passage&gt;&gt;&lt;&lt;/link&gt;&gt;
                 &lt;/span&gt;
 
-                &lt;&lt;if setup.showProbabilities&gt;&gt;
-                    &lt;span class=&quot;intervention-probability&quot;&gt;
-                        (Success Probability: &lt;&lt;= setup.getProbabilityDisplay(_id)&gt;&gt;)
-                    &lt;/span&gt;
-                &lt;&lt;/if&gt;&gt;
+          &lt;&lt;if setup.probabilityDisplayMode !== &quot;hidden&quot;&gt;&gt;
+              &lt;span class=&quot;intervention-probability&quot;&gt;
+                  (Success Probability: &lt;&lt;= setup.getProbabilityDisplay(_id) &gt;&gt;)
+              &lt;/span&gt;
+          &lt;&lt;/if&gt;&gt;
 
 
                 
@@ -2263,12 +2578,16 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
 
 &lt;h3&gt;Your Interventions&lt;/h3&gt;
 
-&lt;&lt;for _id, _result range $completed&gt;&gt;
+&lt;&lt;for _result range $interventionHistory&gt;&gt;
+
+    &lt;&lt;set _id = _result.id&gt;&gt;
     &lt;&lt;set _intervention = setup.interventions[_id]&gt;&gt;
 
     &lt;&lt;if _intervention &amp;&amp;
-          _intervention.phase === $currentPhase &amp;&amp;
-          _intervention.stakeholder === $currentStakeholder&gt;&gt;
+          _result.phase === $currentPhase &amp;&amp;
+          _result.stakeholder === $currentStakeholder&gt;&gt;
+
+        &lt;&lt;set _count += 1&gt;&gt;
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
@@ -2278,6 +2597,7 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
         &lt;/div&gt;
 
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
 
 &lt;&lt;if _count === 0&gt;&gt;
@@ -2285,17 +2605,20 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
 &lt;&lt;/if&gt;&gt;
 
 &lt;h3&gt;Interventions Not Selected&lt;/h3&gt;
+
 &lt;&lt;for _id, _intervention range setup.interventions&gt;&gt;
 
     &lt;&lt;if _intervention.phase === $currentPhase &amp;&amp;
           _intervention.stakeholder === $currentStakeholder &amp;&amp;
           !$completed[_id]&gt;&gt;
 
-		&lt;div class=&quot;debrief-entry&quot;&gt;
-        	&lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt;
-		 	&lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
-         &lt;/div&gt;
+        &lt;div class=&quot;debrief-entry&quot;&gt;
+            &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt;
+            &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
+        &lt;/div&gt;
+
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
 &lt;hr&gt;
 [[Continue-&gt;EscalationTransition]]
@@ -2915,12 +3238,16 @@ However, safety concerns, limited resources and transport difficulties restrict 
 
 &lt;h3&gt;Your Interventions&lt;/h3&gt;
 
-&lt;&lt;for _id, _result range $completed&gt;&gt;
+&lt;&lt;for _result range $interventionHistory&gt;&gt;
+
+    &lt;&lt;set _id = _result.id&gt;&gt;
     &lt;&lt;set _intervention = setup.interventions[_id]&gt;&gt;
 
     &lt;&lt;if _intervention &amp;&amp;
-          _intervention.phase === $currentPhase &amp;&amp;
-          _intervention.stakeholder === $currentStakeholder&gt;&gt;
+          _result.phase === $currentPhase &amp;&amp;
+          _result.stakeholder === $currentStakeholder&gt;&gt;
+
+        &lt;&lt;set _count += 1&gt;&gt;
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
@@ -2930,6 +3257,7 @@ However, safety concerns, limited resources and transport difficulties restrict 
         &lt;/div&gt;
 
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
 
 &lt;&lt;if _count === 0&gt;&gt;
@@ -2937,32 +3265,42 @@ However, safety concerns, limited resources and transport difficulties restrict 
 &lt;&lt;/if&gt;&gt;
 
 &lt;h3&gt;Interventions Not Selected&lt;/h3&gt;
+
 &lt;&lt;for _id, _intervention range setup.interventions&gt;&gt;
 
     &lt;&lt;if _intervention.phase === $currentPhase &amp;&amp;
           _intervention.stakeholder === $currentStakeholder &amp;&amp;
           !$completed[_id]&gt;&gt;
 
-		&lt;div class=&quot;debrief-entry&quot;&gt;
-        	&lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt;
-		 	&lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
-         &lt;/div&gt;
+        &lt;div class=&quot;debrief-entry&quot;&gt;
+            &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt;
+            &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
+        &lt;/div&gt;
+
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
 &lt;hr&gt;
 [[Continue-&gt;IncidentTransition]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="37" name="IncidentTransition" tags="" position="1300,2150" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;include &quot;LabelConversion&quot;&gt;&gt;
 &lt;hr&gt;
+&lt;&lt;set $phaseTransition = setup.transitionPhase(&quot;Incident&quot;)&gt;&gt;
 
-&lt;h2&gt;&lt;span class=&quot;escalation&quot;&gt; Escalation&lt;/span&gt; -&gt; &lt;span class=&quot;incident&quot;&gt;Incident&lt;/span&gt;&lt;/h2&gt;
+&lt;&lt;if $phaseTransition !== null&gt;&gt;
 
-To be continued... 
+    &lt;h2&gt;&lt;span class=&quot;escalation&quot;&gt;Escalation&lt;/span&gt; -&gt; &lt;span class=&quot;incident&quot;&gt; Incident&lt;/span&gt;&lt;/h2&gt;
 
-&lt;hr&gt;
-&lt;&lt;link &quot;Start Again&quot;&gt;&gt;
-    &lt;&lt;run Engine.restart()&gt;&gt;
-&lt;&lt;/link&gt;&gt;
+The situation develops into active public disorder. Immediate risks emerge for individuals, communities, partner organisations and responding professionals.
+
+	&lt;&lt;include &quot;TransitionSummary&quot;&gt;&gt;
+
+    &lt;hr&gt;
+    [[Continue to Escalation Phase-&gt;Incident]]
+
+&lt;&lt;else&gt;&gt;
+    This phase transition is unavailable.
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="38" name="TimeRemainingBar" tags="" position="2125,575" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;set _totalTime = setup.phaseTransitions[$currentPhase]?.timeAllocation ?? 8&gt;&gt;
 
@@ -2982,12 +3320,14 @@ To be continued...
 &lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="39" name="InterventionOutcomes" tags="" position="2000,450" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;b&gt;Intervention Outcomes:&lt;/b&gt;
-&lt;&lt;for _id, _result range $completed&gt;&gt;
-    &lt;&lt;set _intervention = setup.interventions[_id]&gt;&gt;
+
+&lt;&lt;for _result range $interventionHistory&gt;&gt;
+
+    &lt;&lt;set _intervention = setup.interventions[_result.id]&gt;&gt;
 
     &lt;&lt;if _intervention &amp;&amp;
-          _intervention.phase === $currentPhase &amp;&amp;
-          _intervention.stakeholder === $currentStakeholder&gt;&gt;
+          _result.phase === $currentPhase &amp;&amp;
+          _result.stakeholder === $currentStakeholder&gt;&gt;
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;&lt;= _intervention.name &gt;&gt; -
@@ -2995,6 +3335,7 @@ To be continued...
         &lt;/div&gt;
 
     &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;/for&gt;&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="40" name="InterventionResearchInsights" tags="" position="2125,450" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;&lt;for _insightId range _intervention.researchInsights || []&gt;&gt;
@@ -3100,6 +3441,242 @@ becoming more challenging, increasing concerns about potential disorder.
     &lt;&lt;/for&gt;&gt;
 	&lt;br&gt;
     &lt;b&gt;Community Resilience:  &lt;&lt;= $phaseTransition.resilienceBefore &gt;&gt; → &lt;&lt;= $phaseTransition.resilienceAfter &gt;&gt; (&lt;&lt;= _difference &gt; 0 ? &quot;+&quot; + _difference : _difference &gt;&gt;)&lt;/b&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="44" name="MaintainSafeYouthCentreProvision" tags="" position="850,2500" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;maintainSafeYouthCentreProvision&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Maintain Safe Youth Centre Provision - Successful&lt;/h2&gt;&lt;/div&gt;
+    Despite the ongoing disorder, you are able to maintain safe youth centre provision, providing young people with access to trusted adults, supervised activities and essential support.&lt;br&gt;&lt;br&gt;
+
+    The continued availability of a safe and supportive environment helps strengthen trusted relationships, support young people&#39;s wellbeing and reduce their exposure to harmful situations.
+&lt;&lt;else&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Maintain Safe Youth Centre Provision - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    Although some youth centre provision is maintained, ongoing safety concerns and operational pressures limit the services that can be delivered and the number of young people who can safely access them.&lt;br&gt;&lt;br&gt;
+
+    Those able to access the provision continue to benefit from trusted relationships and a supportive environment, although the overall protective impact is more limited.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.assessSafetyOfStreetBasedYouthWork&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Incident]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="45" name="WithdrawStreetBasedYouthWork" tags="" position="1275,2500" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;withdrawStreetBasedYouthWork&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Withdraw Street Based Youth Work - Successful&lt;/h2&gt;&lt;/div&gt;
+    You successfully manage the withdrawal of street-based youth work from areas affected by the ongoing disorder, redirecting resources towards safer forms of engagement and support.&lt;br&gt;&lt;br&gt;
+
+    Although opportunities for direct engagement and information gathering are reduced, the withdrawal helps protect young people and staff from harm while maintaining existing trusted relationships.
+&lt;&lt;else&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Withdraw Street Based Youth Work - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    Street-based youth work is withdrawn due to ongoing safety concerns. However, difficulties establishing alternative support arrangements limit opportunities to maintain meaningful engagement with young people.&lt;br&gt;&lt;br&gt;
+
+    The reduced visibility and availability of youth workers limit opportunities for information gathering and place additional strain on existing trusted relationships. Some vulnerable young people remain exposed to harmful situations.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.assessSafetyOfStreetBasedYouthWork&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Incident]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="46" name="CoordinateUrgentSafeguardingSupport" tags="" position="1150,2500" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;coordinateUrgentSafeguardingSupport&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Coordinate Urgent Safeguarding Support - Successful&lt;/h2&gt;&lt;/div&gt;
+    You successfully coordinate with safeguarding professionals, community police and other relevant services to identify and respond to immediate safeguarding concerns.&lt;br&gt;&lt;br&gt;
+
+    Effective information sharing and coordinated support arrangements improve understanding of the risks facing vulnerable young people, strengthen multi-agency collaboration and help protect those at risk of intimidation, exploitation or harm.
+&lt;&lt;else&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Coordinate Urgent Safeguarding Support- Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    Attempts to coordinate safeguarding support are hampered by competing operational priorities, communication difficulties and pressures on existing services.&lt;br&gt;&lt;br&gt;
+
+    Although some vulnerable young people receive appropriate support, opportunities for effective information sharing and a wider coordinated safeguarding response remain limited.
+
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.assessSafetyOfStreetBasedYouthWork&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Incident]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="47" name="ConductRemoteEngagementAndSafetyChecks" tags="" position="1000,2500" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;conductRemoteEngagementAndSafetyChecks&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Conduct Remote Engagement And Safety Checks- Successful&lt;/h2&gt;&lt;/div&gt;
+    You successfully establish contact with young people and families through telephone calls, online communication and existing community networks.&lt;br&gt;&lt;br&gt;
+
+    These conversations provide valuable insight into immediate safety concerns, while allowing you to offer reassurance, provide appropriate guidance and maintain trusted relationships despite the disruption caused by the ongoing disorder.
+&lt;&lt;else&gt;&gt;
+&lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Conduct Remote Engagement And Safety Checks- Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    Attempts to contact young people and families have limited success, with ongoing disruption and communication difficulties restricting opportunities for meaningful engagement.&lt;br&gt;&lt;br&gt;
+
+    Although some additional information about immediate safety concerns is gathered, opportunities to provide reassurance and support remain limited.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.assessSafetyOfStreetBasedYouthWork&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Incident]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="48" name="Incident" tags="" position="1125,2275" size="100,100">&lt;&lt;set $currentPhase = &quot;Incident&quot;&gt;&gt;
+&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;div class=&quot;incidennt&quot;&gt;
+    &lt;h2&gt;Incident Phase&lt;/h2&gt;
+&lt;/div&gt;
+
+&lt;&lt;include &quot;GameScores&quot;&gt;&gt;
+
+&lt;&lt;if !setup.hasCompletedInterventionInPhase($currentPhase)&gt;&gt;
+
+    &lt;&lt;include &quot;IncidentScenario&quot;&gt;&gt;
+
+&lt;&lt;else&gt;&gt;
+
+    &lt;&lt;include &quot;InterventionOutcomes&quot;&gt;&gt;
+
+&lt;&lt;/if&gt;&gt;
+
+&lt;hr&gt;
+
+&lt;&lt;include &quot;InterventionOptions&quot;&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="49" name="IncidentScenario" tags="" position="1300,2275" size="100,100">&lt;&lt;nobr&gt;&gt;
+Serious disorder has now broken out, with reports of violence, damage to property and disruption to local communities.&lt;br&gt;&lt;br&gt;
+
+The situation remains unpredictable, with rumours and conflicting information continuing to circulate. Concerns are growing for the safety of young people, families and those working within affected communities.&lt;br&gt;&lt;br&gt;
+
+&lt;&lt;set _resilience = Math.round(
+    $intelligence * 0.1 +
+    $trust * 0.3 +
+    $wellbeing * 0.4 +
+    $collaboration * 0.2
+)&gt;&gt;
+
+&lt;&lt;set _level = setup.getResilienceLevel(_resilience)&gt;&gt;
+
+&lt;&lt;if _level === &quot;high&quot;&gt;&gt;
+
+Established relationships and protective networks are helping youth services, community organisations and other stakeholders maintain communication and coordinate responses to the ongoing disorder.&lt;br&gt;&lt;br&gt;
+
+Although opportunities for intervention are more limited, existing support arrangements are helping protect vulnerable young people and reduce their exposure to harm.
+
+&lt;&lt;elseif _level === &quot;moderate&quot;&gt;&gt;
+
+Youth services and community organisations are attempting to maintain support for vulnerable young people, but the ongoing disorder is disrupting services and placing considerable pressure on existing arrangements.&lt;br&gt;&lt;br&gt;
+
+Opportunities for direct engagement are becoming increasingly restricted, making effective communication, safeguarding and coordination particularly important.
+
+&lt;&lt;else&gt;&gt;
+
+Existing community support structures are under significant strain, with disruption to services and difficulties maintaining effective communication and coordinated responses.&lt;br&gt;&lt;br&gt;
+
+Vulnerable young people face an increased risk of exposure to violence, intimidation and exploitation, while opportunities to provide safe and timely support are severely restricted.
+
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="50" name="ContinueMonitoringMobilisation" tags="" position="1875,1200" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;continueMonitoringMobilisation&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+    &lt;div class=&quot;mobilisation&quot;&gt;&lt;h2&gt;Continue Monitoring - Successful&lt;/h2&gt;&lt;/div&gt;
+
+    You maintain contact with trusted community contacts and continue monitoring developing tensions. Information gathered provides a clearer understanding of changing community attitudes, emerging     concerns and signs of mobilisation.&lt;br&gt;&lt;br&gt;
+
+    This improved situational awareness may help inform subsequent intervention decisions.
+
+&lt;&lt;else&gt;&gt;
+    &lt;div class=&quot;mobilisation&quot;&gt;&lt;h2&gt;Continue Monitoring - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    Although some additional information is gathered, conflicting accounts and rumours make it difficult to establish a clear understanding of the developing situation.&lt;br&gt;&lt;br&gt;
+
+	The information provides limited additional insight into emerging risks and community concerns.
+
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+    &lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.continueMonitoringMobilisation&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Mobilisation]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="51" name="ContinueMonitoringEscalation" tags="" position="1850,1800" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;continueMonitoringEscalation&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+   &lt;div class=&quot;escalation&quot;&gt; &lt;h2&gt;Continue Monitoring - Successful&lt;/h2&gt;&lt;/div&gt;
+
+    You continue monitoring escalating community tensions through trusted contacts and established communication channels. Information gathered provides a clearer understanding of developing tensions and emerging risks to young people and the wider community.&lt;br&gt;&lt;br&gt;
+
+    This improved situational awareness may help inform subsequent decisions regarding safeguarding and community safety.
+&lt;&lt;else&gt;&gt;
+    &lt;div class=&quot;escalation&quot;&gt;&lt;h2&gt;Continue Monitoring - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    Although some additional information is gathered, the increasingly unpredictable situation and conflicting accounts make it difficult to obtain reliable information.&lt;br&gt;&lt;br&gt;
+
+    The information gathered provides limited additional insight into developing tensions and emerging safety concerns.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.continueMonitoringEscalation&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Escalation]]
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="52" name="ContinueMonitoringIncident" tags="" position="1425,2500" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;hr&gt;
+&lt;&lt;set $result = setup.performIntervention(&quot;continueMonitoringIncident&quot;)&gt;&gt;
+
+&lt;&lt;if $result === null&gt;&gt;
+    This intervention is unavailable.
+&lt;&lt;elseif $result.succeeded&gt;&gt;
+   &lt;div class=&quot;incident&quot;&gt; &lt;h2&gt;Continue Monitoring - Successful&lt;/h2&gt;&lt;/div&gt;
+
+    You continue monitoring the ongoing disorder through established community contacts, partner organisations and safe communication channels. Information gathered provides a clearer understanding of immediate safety concerns and emerging safeguarding needs.&lt;br&gt;&lt;br&gt;
+
+    This improved situational awareness may help inform decisions regarding the protection and support of vulnerable young people.
+&lt;&lt;else&gt;&gt;
+    &lt;div class=&quot;motivation&quot;&gt;&lt;h2&gt;Continue Monitoring - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
+
+	The ongoing disorder and restricted opportunities for direct engagement make it difficult to obtain reliable information through existing communication channels.&lt;br&gt;&lt;br&gt;
+
+    Despite continued monitoring, no significant additional insight into immediate safety concerns or safeguarding needs is gained.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $result !== null&gt;&gt;
+	&lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
+    &lt;&lt;set _intervention = setup.interventions.continueMonitoringIncident&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;hr&gt;
+[[Continue-&gt;Incident]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
