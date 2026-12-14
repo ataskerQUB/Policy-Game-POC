@@ -369,7 +369,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 .scoring-more details[open] > summary {
     list-style-type: disclosure-open;
 }
-</style><script role="script" id="twine-user-script" type="text/twine-javascript">// Options: "numeric", "qualitative", "hidden"
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.history.maxStates = 1;
+
+// Options: "numeric", "qualitative", "hidden"
 setup.probabilityDisplayMode = "qualitative";
 
 setup.probabilityThresholds = {
@@ -411,6 +413,8 @@ setup.getProbabilityDisplay = function (id) {
     }
 };
 
+
+
 setup.interventions = {
   "engageWithYoungPeople": {
     "id": "MOT-YW-001",
@@ -434,15 +438,15 @@ setup.interventions = {
     "wellBeingModifier": 0.1,
     "collaborationModifier": 0,
     "success": {
-      "intelligence": 15,
-      "trust": 10,
-      "wellbeing": 10,
+      "intelligence": [12,18],
+      "trust": [8,12],
+      "wellbeing": [8,12],
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 5,
-      "trust": 5,
-      "wellbeing": 5,
+      "intelligence": [4,6],
+      "trust": [4,6],
+      "wellbeing": [4,6],
       "collaboration": 0
     }
   },
@@ -468,13 +472,13 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0,
     "success": {
-      "intelligence": 10,
+      "intelligence": [8, 12],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -502,16 +506,16 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0.2,
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 10
+      "collaboration": [8, 12]
     },
     "limitedOutcome": {
       "intelligence": 0,
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 5
+      "collaboration": [4,6]
     }
   },
   "checkExtendedProvision": {
@@ -542,9 +546,9 @@ setup.interventions = {
     "collaborationModifier": 0.3,
     "success": {
       "intelligence": 0,
-      "trust": 10,
-      "wellbeing": 10,
-      "collaboration": 5
+      "trust": [8, 12],
+      "wellbeing": [8, 12],
+      "collaboration": [4,6]
     },
     "limitedOutcome": {
       "intelligence": 0,
@@ -575,7 +579,7 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0,
     "success": {
-      "intelligence": 10,
+      "intelligence": [8, 12],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -610,13 +614,13 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0,
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 2,
+      "intelligence": [1,3],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -651,15 +655,15 @@ setup.interventions = {
       }
     ],
     "success": {
-      "intelligence": 10,
-      "trust": 10,
-      "wellbeing": 10,
+      "intelligence": [8, 12],
+      "trust": [8, 12],
+      "wellbeing": [8, 12],
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 5,
-      "trust": 5,
-      "wellbeing": 5,
+      "intelligence": [4,6],
+      "trust": [4,6],
+      "wellbeing": [4,6],
       "collaboration": 0
     }
   },
@@ -698,15 +702,15 @@ setup.interventions = {
     ],
     "success": {
       "intelligence": 0,
-      "trust": 5,
-      "wellbeing": 10,
-      "collaboration": 5
+      "trust": [4,6],
+      "wellbeing": [8, 12],
+      "collaboration": [4,6]
     },
     "limitedOutcome": {
       "intelligence": 0,
       "trust": 0,
-      "wellbeing": 5,
-      "collaboration": 2
+      "wellbeing": [4,6],
+      "collaboration": [1,3]
     }
   },
   "coordinateWithStakeholders": {
@@ -743,16 +747,16 @@ setup.interventions = {
       }
     ],
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 15
+      "collaboration": [12, 18]
     },
     "limitedOutcome": {
-      "intelligence": 2,
+      "intelligence": [1,3],
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 5
+      "collaboration": [4,6]
     }
   },
   "challengeHarmfulNarratives": {
@@ -790,13 +794,13 @@ setup.interventions = {
     ],
     "success": {
       "intelligence": 0,
-      "trust": 5,
-      "wellbeing": 10,
+      "trust": [4,6],
+      "wellbeing": [8, 12],
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 2,
-      "trust": -5,
+      "intelligence": [1,3],
+      "trust": [-6,-4],
       "wellbeing": 0,
       "collaboration": 0
     }
@@ -835,14 +839,14 @@ setup.interventions = {
       }
     ],
     "success": {
-      "intelligence": 10,
-      "trust": 5,
-      "wellbeing": 5,
+      "intelligence": [8, 12],
+      "trust": [4,6],
+      "wellbeing": [4,6],
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 2,
-      "trust": 2,
+      "intelligence": [1,3],
+      "trust": [1,3],
       "wellbeing": 0,
       "collaboration": 0
     }
@@ -881,16 +885,16 @@ setup.interventions = {
       }
     ],
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
-      "wellbeing": 10,
-      "collaboration": 10
+      "wellbeing": [8, 12],
+      "collaboration": [8, 12]
     },
     "limitedOutcome": {
-      "intelligence": 2,
+      "intelligence": [1,3],
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 5
+      "collaboration": [4,6]
     }
   },
   "continueMonitoringMobilisation": {
@@ -916,13 +920,13 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0,
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 2,
+      "intelligence": [1,3],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -951,16 +955,16 @@ setup.interventions = {
     "collaborationModifier": 0,
     "conditionalModifiers": [],
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 10
+      "collaboration": [8, 12]
     },
     "limitedOutcome": {
       "intelligence": 0,
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 5
+      "collaboration": [4,6]
     }
   },
   "maintainSafeYouthProvision": {
@@ -998,15 +1002,15 @@ setup.interventions = {
     ],
     "success": {
       "intelligence": 0,
-      "trust": 10,
-      "wellbeing": 10,
-      "collaboration": 5
+      "trust": [8, 12],
+      "wellbeing": [8, 12],
+      "collaboration": [4,6]
     },
     "limitedOutcome": {
       "intelligence": 0,
-      "trust": 5,
-      "wellbeing": 5,
-      "collaboration": 5
+      "trust": [4,6],
+      "wellbeing": [4,6],
+      "collaboration": [4,6]
     }
   },
   "coordinateCommunitySafetyResponses": {
@@ -1043,16 +1047,16 @@ setup.interventions = {
       }
     ],
     "success": {
-      "intelligence": 10,
+      "intelligence": [8, 12],
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 15
+      "collaboration": [12,18]
     },
     "limitedOutcome": {
       "intelligence": 0,
       "trust": 0,
       "wellbeing": 0,
-      "collaboration": 5
+      "collaboration": [4,6]
     }
   },
   "provideTargetedSupportToVulnerableYoungPeople": {
@@ -1090,14 +1094,14 @@ setup.interventions = {
     ],
     "success": {
       "intelligence": 0,
-      "trust": 10,
-      "wellbeing": 10,
+      "trust": [8, 12],
+      "wellbeing": [8, 12],
       "collaboration": 0
     },
     "limitedOutcome": {
       "intelligence": 0,
-      "trust": 5,
-      "wellbeing": 5,
+      "trust": [4,6],
+      "wellbeing": [4,6],
       "collaboration": 0
     }
   },
@@ -1135,14 +1139,14 @@ setup.interventions = {
       }
     ],
     "success": {
-      "intelligence": 10,
-      "trust": 10,
+      "intelligence": [8, 12],
+      "trust": [8, 12],
       "wellbeing": 0,
       "collaboration": 0
     },
     "limitedOutcome": {
       "intelligence": 0,
-      "trust": 5,
+      "trust": [4,6],
       "wellbeing": 0,
       "collaboration": 0
     }
@@ -1182,15 +1186,15 @@ setup.interventions = {
     ],
     "success": {
       "intelligence": 0,
-      "trust": 10,
-      "wellbeing": 5,
+      "trust": [8, 12],
+      "wellbeing": [4,6],
       "collaboration": 10
     },
     "limitedOutcome": {
       "intelligence": 0,
-      "trust": 5,
+      "trust": [4,6],
       "wellbeing": 0,
-      "collaboration": 5
+      "collaboration": [4,6]
     }
   },
     "continueMonitoringEscalation": {
@@ -1216,13 +1220,13 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0.1,
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 2,
+      "intelligence": [1,3],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -1252,14 +1256,14 @@ setup.interventions = {
     "conditionalModifiers": [],
     "success": {
       "intelligence": 0,
-      "trust": 10,
-      "wellbeing": 15,
+      "trust": [8, 12],
+      "wellbeing": [12, 18],
       "collaboration": 0
     },
     "limitedOutcome": {
       "intelligence": 0,
-      "trust": 5,
-      "wellbeing": 5,
+      "trust": [4,6],
+      "wellbeing": [4,6],
       "collaboration": 0
     }
   },
@@ -1286,13 +1290,13 @@ setup.interventions = {
     "collaborationModifier": 0,
     "conditionalModifiers": [],
     "success": {
-      "intelligence": 5,
-      "trust": 5,
-      "wellbeing": 5,
+      "intelligence": [4,6],
+      "trust": [4,6],
+      "wellbeing": [4,6],
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": 2,
+      "intelligence": [1,3],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -1321,15 +1325,15 @@ setup.interventions = {
     "collaborationModifier": 0.4,
     "conditionalModifiers": [],
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
-      "wellbeing": 10,
-      "collaboration": 10
+      "wellbeing": [8, 12],
+      "collaboration": [8, 12]
     },
     "limitedOutcome": {
       "intelligence": 0,
       "trust": 0,
-      "wellbeing": 5,
+      "wellbeing": [4,6],
       "collaboration": 0
     }
   },
@@ -1356,14 +1360,14 @@ setup.interventions = {
     "collaborationModifier": 0,
     "conditionalModifiers": [],
     "success": {
-      "intelligence": -5,
+      "intelligence": [-6,-4],
       "trust": 0,
-      "wellbeing": 5,
+      "wellbeing": [4,6],
       "collaboration": 0
     },
     "limitedOutcome": {
-      "intelligence": -5,
-      "trust": -5,
+      "intelligence": [-6,-4],
+      "trust": [-6,-4],
       "wellbeing": 0,
       "collaboration": 0
     }
@@ -1391,7 +1395,7 @@ setup.interventions = {
     "wellBeingModifier": 0,
     "collaborationModifier": 0.2,
     "success": {
-      "intelligence": 5,
+      "intelligence": [4,6],
       "trust": 0,
       "wellbeing": 0,
       "collaboration": 0
@@ -1519,6 +1523,20 @@ setup.phaseTransitions = {
   
 };
 
+setup.resolveScoreChange = function (value) {
+
+    if (Array.isArray(value)) {
+
+        const min = value[0];
+        const max = value[1];
+
+        return Math.floor(
+            Math.random() * (max - min + 1)
+        ) + min;
+    }
+
+    return value;
+};
 
 setup.performIntervention = function (id) {
   const v = State.variables;
@@ -1548,9 +1566,15 @@ setup.performIntervention = function (id) {
   const succeeded = roll < probability;
 
   // Select the appropriate set of outcomes.
-  const changes = succeeded
+  const outcome = succeeded
       ? intervention.success
       : intervention.limitedOutcome;
+
+  const changes = {};
+
+  for (const [variable, value] of Object.entries(outcome)) {
+      changes[variable] = setup.resolveScoreChange(value);
+  }
 
   // Deduct time and update each score.
   v.timeRemaining -= intervention.timeCost;
@@ -3426,7 +3450,7 @@ becoming more challenging, increasing concerns about potential disorder.
 &lt;&lt;= _summary &gt;&gt;
 &lt;br&gt;
 &lt;&lt;set _difference = $phaseTransition.resilienceAfter - $phaseTransition.resilienceBefore&gt;&gt;
-&lt;h3&gt;Scenario Impact:&lt;/h3&gt;
+&lt;h3&gt;Impact of Changing Circumstances:&lt;/h3&gt;
 
 	Community Resilience Before Transition: &lt;&lt;- $phaseTransition.resilienceLevel.toUpperFirst() &gt;&gt; (&lt;&lt;= $phaseTransition.resilienceBefore &gt;&gt; / 100)
 	&lt;br&gt;&lt;br&gt;
@@ -3438,7 +3462,8 @@ becoming more challenging, increasing concerns about potential disorder.
         &lt;&lt;/if&gt;&gt;
     &lt;&lt;/for&gt;&gt;
 	&lt;br&gt;
-    &lt;b&gt;Community Resilience:  &lt;&lt;= $phaseTransition.resilienceBefore &gt;&gt; → &lt;&lt;= $phaseTransition.resilienceAfter &gt;&gt; (&lt;&lt;= _difference &gt; 0 ? &quot;+&quot; + _difference : _difference &gt;&gt;)&lt;/b&gt;
+    &lt;b&gt;Community Resilience After Transition:  &lt;&lt;= $phaseTransition.resilienceBefore &gt;&gt; → &lt;&lt;= $phaseTransition.resilienceAfter &gt;&gt; (&lt;&lt;= _difference &gt; 0 ? &quot;+&quot; + _difference : _difference &gt;&gt;)&lt;/b&gt;&lt;br&gt;
+   &lt;p class=&quot;scoring-disclaimer&quot;&gt; A reduction in Community Resilience does not necessarily indicate poor decision-making. Your actions may have prevented a greater deterioration in community conditions.&lt;/p&gt;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="44" name="MaintainSafeYouthCentreProvision" tags="" position="850,2500" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;hr&gt;
 &lt;&lt;set $result = setup.performIntervention(&quot;maintainSafeYouthCentreProvision&quot;)&gt;&gt;
