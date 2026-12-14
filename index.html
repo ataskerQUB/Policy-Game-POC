@@ -379,6 +379,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
 .intervention-repeatable::before {
     content: "↻ ";
+}
+.outcome-success {
+    color: #65C18C;
+}
+
+.outcome-limited {
+    color: #E5B567;
+}
+
+.outcome-negative {
+    color: #E08080;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.history.maxStates = 1;
 
 // Options: "numeric", "qualitative", "hidden"
@@ -443,6 +454,7 @@ setup.interventions = {
     "minCollaboration": 0,
     "timeCost": 3,
     "baseProbability": 60,
+    //"baseNegativeProbability": 40,
     "intelligenceModifier": 0.2,
     "trustModifier": 0.3,
     "wellBeingModifier": 0.1,
@@ -458,7 +470,13 @@ setup.interventions = {
       "trust": [4,6],
       "wellbeing": [4,6],
       "collaboration": 0
-    }
+    },
+    //"negativeOutcome": {
+    //"intelligence": 0,
+    //"trust": [-6,-4],
+    //"wellbeing": [-4,-1],
+    //"collaboration": 0
+	//}
   },
   "conductTemperatureChecks": {
     "id": "MOT-YW-002",
@@ -1549,85 +1567,140 @@ setup.resolveScoreChange = function (value) {
 };
 
 setup.performIntervention = function (id) {
-  const v = State.variables;
-  const intervention = setup.interventions[id];
 
-  if (!intervention) {
-      throw new Error("Unknown intervention: " + id);
-  }
+    const v = State.variables;
+    const intervention = setup.interventions[id];
 
-  // Prevent repeating an intervention or exceeding time.
-  if (v.completed === null || v.completed === undefined) {
-    v.completed = {};
-  }
+    if (!intervention) {
+        throw new Error("Unknown intervention: " + id);
+    }
 
-  if (v.completed[id] && !intervention.repeatable) {
-      return null;
-  }
+    // Initialise completed interventions.
+    if (v.completed === null || v.completed === undefined) {
+        v.completed = {};
+    }
 
-  if (v.timeRemaining < intervention.timeCost) {
-      return null;
-  }
+    // Prevent repeating non-repeatable interventions.
+    if (v.completed[id] && !intervention.repeatable) {
+        return null;
+    }
 
-  // Calculate probability using current values.
-  const probability = setup.calculateInterventionProbability(id);
+    // Check available time.
+    if (v.timeRemaining < intervention.timeCost) {
+        return null;
+    }
 
-  const roll = Math.random() * 100;
-  const succeeded = roll < probability;
+    // Calculate all three outcome probabilities.
+    const probabilities =
+        setup.calculateInterventionProbabilities(id);
 
-  // Select the appropriate set of outcomes.
-  const outcome = succeeded
-      ? intervention.success
-      : intervention.limitedOutcome;
+    const probability = probabilities.success;
+    const roll = Math.random() * 100;
 
-  const changes = {};
+    let outcome;
+    let outcomeScores;
 
-  for (const [variable, value] of Object.entries(outcome)) {
-      changes[variable] = setup.resolveScoreChange(value);
-  }
+    // Determine the intervention outcome.
+    if (roll < probabilities.success) {
 
-  // Deduct time and update each score.
-  v.timeRemaining -= intervention.timeCost;
+        outcome = "success";
+        outcomeScores = intervention.success;
 
-  for (const [variable, change] of Object.entries(changes)) {
-      v[variable] = Math.max(0, Math.min(100,
-          v[variable] + change
-      ));
-  }
+    } else if (
+        roll < probabilities.success + probabilities.negative
+    ) {
 
-  // Record completion and return the outcome.
-  const previous = v.completed[id] || {};
+        outcome = "negative";
+        outcomeScores = intervention.negativeOutcome;
 
-  v.completed[id] = {
-      succeeded: succeeded,
-      attempts: (previous.attempts || 0) + 1,
-      successes: (previous.successes || 0) + (succeeded ? 1 : 0)
-  };
-  
-  // Initialise intervention history if required.
-  if (!Array.isArray(v.interventionHistory)) {
-      v.interventionHistory = [];
-  }
+    } else {
 
-  // Record each individual intervention attempt.
-  v.interventionHistory.push({
-      id: id,
-      phase: intervention.phase,
-      stakeholder: intervention.stakeholder,
-      succeeded: succeeded,
-      probability: probability,
-      changes: { ...changes }
-  });
+        outcome = "limited";
+        outcomeScores = intervention.limitedOutcome;
 
-  return {
-      succeeded: succeeded,
-      probability: probability,
-      changes: changes
-  };
+    }
+
+    // Retain Boolean for backwards compatibility.
+    const succeeded = outcome === "success";
+
+    // Resolve score changes, including ranges.
+    const changes = {};
+
+    for (const [variable, value] of Object.entries(outcomeScores)) {
+        changes[variable] = setup.resolveScoreChange(value);
+    }
+
+    // Deduct intervention time.
+    v.timeRemaining -= intervention.timeCost;
+
+    // Apply score changes, bounded between 0 and 100.
+    for (const [variable, change] of Object.entries(changes)) {
+        v[variable] = Math.max(0, Math.min(100,
+            v[variable] + change
+        ));
+    }
+
+    // Retrieve previous intervention record.
+    const previous = v.completed[id] || {};
+
+    // Record completion and outcome counts.
+    v.completed[id] = {
+
+        outcome: outcome,
+        succeeded: succeeded,
+
+        attempts:
+            (previous.attempts || 0) + 1,
+
+        successes:
+            (previous.successes || 0) +
+            (outcome === "success" ? 1 : 0),
+
+        limitedOutcomes:
+            (previous.limitedOutcomes || 0) +
+            (outcome === "limited" ? 1 : 0),
+
+        negativeOutcomes:
+            (previous.negativeOutcomes || 0) +
+            (outcome === "negative" ? 1 : 0)
+    };
+
+    // Initialise intervention history if required.
+    if (!Array.isArray(v.interventionHistory)) {
+        v.interventionHistory = [];
+    }
+
+    // Record each individual intervention attempt.
+    v.interventionHistory.push({
+
+        id: id,
+        phase: intervention.phase,
+        stakeholder: intervention.stakeholder,
+
+        outcome: outcome,
+        succeeded: succeeded,
+
+        probability: probability,
+        probabilities: { ...probabilities },
+
+        changes: { ...changes }
+    });
+
+    // Return the intervention result.
+    return {
+
+        outcome: outcome,
+        succeeded: succeeded,
+
+        probability: probability,
+        probabilities: probabilities,
+
+        changes: changes
+    };
 };
 
-
 setup.interventionConditionMet = function (condition) {
+
     const completed = State.variables.completed || {};
     const result = completed[condition.intervention];
 
@@ -1643,9 +1716,16 @@ setup.interventionConditionMet = function (condition) {
         return result.succeeded === true;
     }
 
+    if (condition.outcome === "limited") {
+        return result.outcome === "limited";
+    }
+
+    if (condition.outcome === "negative") {
+        return result.outcome === "negative";
+    }
+
     return false;
 };
-
 
 setup.dependenciesMet = function (intervention) {
     return intervention.dependency.every(
@@ -1728,6 +1808,34 @@ setup.calculateInterventionProbability = function (id) {
 
     // Limit the final probability to 5–95%
     return Math.max(5, Math.min(95, probability));
+};
+
+setup.calculateInterventionProbabilities = function (id) {
+
+    const intervention = setup.interventions[id];
+
+    if (!intervention) {
+        return null;
+    }
+
+    const success =
+        setup.calculateInterventionProbability(id);
+
+    // Default to zero if no negative outcome is configured.
+    let negative = intervention.negativeOutcome
+        ? (intervention.baseNegativeProbability || 0)
+        : 0;
+
+    // Ensure the combined probabilities cannot exceed 100%.
+    negative = Math.max(0, Math.min(100 - success, negative));
+
+    const limited = 100 - success - negative;
+
+    return {
+        success: success,
+        limited: limited,
+        negative: negative
+    };
 };
 
 setup.hasAvailableInterventions = function () {
@@ -2254,26 +2362,41 @@ You are unable to establish whether these discussions reflect wider community co
 &lt;&lt;set $result = setup.performIntervention(&quot;engageWithYoungPeople&quot;)&gt;&gt;
 
 &lt;&lt;if $result === null&gt;&gt;
+
     This intervention is unavailable.
-&lt;&lt;elseif $result.succeeded&gt;&gt;
-&lt;div class=&quot;motivation&quot;&gt;&lt;h2&gt;Engage With Young People - Successful&lt;/h2&gt;&lt;/div&gt;
 
-You engage with young people through local youth services and community spaces, listening to their concerns about recent events and challenging misinformation.&lt;br&gt;&lt;br&gt;
+&lt;&lt;elseif $result.outcome === &quot;success&quot;&gt;&gt;
 
-While most have no intention of becoming involved in disorder, conversations reveal growing frustration, widespread online rumours and reports of individuals encouraging attendance at planned gatherings. Your engagement helps clarify emerging concerns, challenge misinformation and strengthen trusted relationships.
+    &lt;div class=&quot;motivation&quot;&gt;&lt;h2&gt;Engage With Young People - Successful&lt;/h2&gt;&lt;/div&gt;
+
+    You engage with young people through local youth services and community spaces, listening to their concerns about recent events and challenging misinformation.&lt;br&gt;&lt;br&gt;
+
+    While most have no intention of becoming involved in disorder, conversations reveal growing frustration, widespread online rumours and reports of individuals encouraging attendance at planned gatherings. Your engagement helps clarify emerging concerns, challenge misinformation and strengthen trusted relationships.
+
+&lt;&lt;elseif $result.outcome === &quot;negative&quot;&gt;&gt;
+
+    &lt;div class=&quot;motivation&quot;&gt;&lt;h2&gt;Engage With Young People - Negative Outcome&lt;/h2&gt;&lt;/div&gt;
+
+    You engage with young people through local youth services and community spaces, listening to their concerns and attempting to address misinformation.&lt;br&gt;&lt;br&gt;
+
+    However, some young people feel that their concerns are being misunderstood or dismissed. Attempts to challenge misinformation create additional frustration, and several young people become more reluctant to engage with youth services. This places further strain on trusted relationships and contributes to growing feelings of uncertainty and disengagement.
 
 &lt;&lt;else&gt;&gt;
-&lt;div class=&quot;motivation&quot;&gt;&lt;h2&gt;Engage With Young People - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
 
-You engage with young people through local youth services and community spaces, listening to their concerns and attempting to address misinformation..&lt;br&gt;&lt;br&gt;
+    &lt;div class=&quot;motivation&quot;&gt;&lt;h2&gt;Engage With Young People - Limited Outcome&lt;/h2&gt;&lt;/div&gt;
 
-While some express frustration about recent events, many are reluctant to speak openly, and rumours about possible gatherings remain unverified. The conversations provide some insight into emerging tensions and opportunities for further dialogue, but uncertainty remains and little progress is made in challenging misinformation or strengthening relationships.
+    You engage with young people through local youth services and community spaces, listening to their concerns and attempting to address misinformation.&lt;br&gt;&lt;br&gt;
+
+    While some express frustration about recent events, many are reluctant to speak openly, and rumours about possible gatherings remain unverified. The conversations provide some insight into emerging tensions and opportunities for further dialogue, but uncertainty remains and little progress is made in challenging misinformation or strengthening relationships.
+
 &lt;&lt;/if&gt;&gt;
+
 &lt;&lt;if $result !== null&gt;&gt;
     &lt;&lt;include &quot;InterventionScoreChanges&quot;&gt;&gt;
     &lt;&lt;set _intervention = setup.interventions.engageWithYoungPeople&gt;&gt;
-     &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
+    &lt;&lt;include &quot;InterventionResearchInsights&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;
+
 &lt;hr&gt;
 [[Continue-&gt;Motivation]]
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="6" name="CheckExtendedProvision" tags="" position="1300,600" size="100,100">&lt;&lt;nobr&gt;&gt;
@@ -2469,7 +2592,13 @@ Throughout the scenario, you will make decisions from professional perspectives.
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
-            &lt;&lt;= _result.succeeded ? &quot;Successful Outcome&quot; : &quot;Limited Outcome&quot; &gt;&gt;
+             &lt;&lt;if _result.outcome === &quot;negative&quot;&gt;&gt;
+                &lt;span class=&quot;outcome-negative&quot;&gt;Negative Outcome&lt;/span&gt;
+            &lt;&lt;elseif _result.succeeded&gt;&gt;
+                &lt;span class=&quot;outcome-success&quot;&gt;Successful Outcome&lt;/span&gt;
+            &lt;&lt;else&gt;&gt;
+                &lt;span class=&quot;outcome-limited&quot;&gt;Limited Outcome&lt;/span&gt;
+            &lt;&lt;/if&gt;&gt;
 
             &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
         &lt;/div&gt;
@@ -2629,7 +2758,13 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
-            &lt;&lt;= _result.succeeded ? &quot;Successful Outcome&quot; : &quot;Limited Outcome&quot; &gt;&gt;
+            &lt;&lt;if _result.outcome === &quot;negative&quot;&gt;&gt;
+                &lt;span class=&quot;outcome-negative&quot;&gt;Negative Outcome&lt;/span&gt;
+            &lt;&lt;elseif _result.succeeded&gt;&gt;
+                &lt;span class=&quot;outcome-success&quot;&gt;Successful Outcome&lt;/span&gt;
+            &lt;&lt;else&gt;&gt;
+                &lt;span class=&quot;outcome-limited&quot;&gt;Limited Outcome&lt;/span&gt;
+            &lt;&lt;/if&gt;&gt;
 
             &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
         &lt;/div&gt;
@@ -3289,7 +3424,13 @@ However, safety concerns, limited resources and transport difficulties restrict 
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
-            &lt;&lt;= _result.succeeded ? &quot;Successful Outcome&quot; : &quot;Limited Outcome&quot; &gt;&gt;
+            &lt;&lt;if _result.outcome === &quot;negative&quot;&gt;&gt;
+                &lt;span class=&quot;outcome-negative&quot;&gt;Negative Outcome&lt;/span&gt;
+            &lt;&lt;elseif _result.succeeded&gt;&gt;
+                &lt;span class=&quot;outcome-success&quot;&gt;Successful Outcome&lt;/span&gt;
+            &lt;&lt;else&gt;&gt;
+                &lt;span class=&quot;outcome-limited&quot;&gt;Limited Outcome&lt;/span&gt;
+            &lt;&lt;/if&gt;&gt;
 
             &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
         &lt;/div&gt;
@@ -3369,7 +3510,15 @@ The situation develops into active public disorder. Immediate risks emerge for i
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;&lt;= _intervention.name &gt;&gt; -
-            &lt;&lt;= _result.succeeded ? &quot;Successful Outcome&quot; : &quot;Limited Outcome&quot; &gt;&gt;
+
+        &lt;&lt;if _result.outcome === &quot;negative&quot;&gt;&gt;
+            &lt;span class=&quot;outcome-negative&quot;&gt;Negative Outcome&lt;/span&gt;
+        &lt;&lt;elseif _result.succeeded&gt;&gt;
+            &lt;span class=&quot;outcome-success&quot;&gt;Successful Outcome&lt;/span&gt;
+        &lt;&lt;else&gt;&gt;
+            &lt;span class=&quot;outcome-limited&quot;&gt;Limited Outcome&lt;/span&gt;
+        &lt;&lt;/if&gt;&gt;
+
         &lt;/div&gt;
 
     &lt;&lt;/if&gt;&gt;
@@ -3735,7 +3884,13 @@ Vulnerable young people face an increased risk of exposure to violence, intimida
 
         &lt;div class=&quot;debrief-entry&quot;&gt;
             &lt;b&gt;&lt;&lt;= _intervention.name &gt;&gt;&lt;/b&gt; -
-            &lt;&lt;= _result.succeeded ? &quot;Successful Outcome&quot; : &quot;Limited Outcome&quot; &gt;&gt;
+            &lt;&lt;if _result.outcome === &quot;negative&quot;&gt;&gt;
+                &lt;span class=&quot;outcome-negative&quot;&gt;Negative Outcome&lt;/span&gt;
+            &lt;&lt;elseif _result.succeeded&gt;&gt;
+                &lt;span class=&quot;outcome-success&quot;&gt;Successful Outcome&lt;/span&gt;
+            &lt;&lt;else&gt;&gt;
+                &lt;span class=&quot;outcome-limited&quot;&gt;Limited Outcome&lt;/span&gt;
+            &lt;&lt;/if&gt;&gt;
 
             &lt;&lt;include &quot;DebriefResearchInsights&quot;&gt;&gt;
         &lt;/div&gt;
