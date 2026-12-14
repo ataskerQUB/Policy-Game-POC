@@ -369,7 +369,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 .scoring-more details[open] > summary {
     list-style-type: disclosure-open;
 }
-</style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.history.maxStates = 1;
+
+/* Repeatable intervention label */
+.intervention-repeatable {
+    color: #AAAAAA;
+    font-size: 0.85em;
+    margin-left: 6px;
+}
+
+.intervention-repeatable::before {
+    content: "↻ ";
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.history.maxStates = 1;
 
 // Options: "numeric", "qualitative", "hidden"
 setup.probabilityDisplayMode = "qualitative";
@@ -2530,6 +2540,12 @@ Collaboration: $collaboration&lt;br&gt;&lt;br&gt;
                 &lt;span class=&quot;intervention-available&quot;&gt;
                     &lt;&lt;link _label _intervention.passage&gt;&gt;&lt;&lt;/link&gt;&gt;
                 &lt;/span&gt;
+                
+               &lt;&lt;if _intervention.repeatable&gt;&gt;
+                    &lt;span class=&quot;intervention-repeatable&quot;&gt;
+                        (Repeatable)
+                    &lt;/span&gt;
+                &lt;&lt;/if&gt;&gt;
 
           &lt;&lt;if setup.probabilityDisplayMode !== &quot;hidden&quot;&gt;&gt;
               &lt;span class=&quot;intervention-probability&quot;&gt;
